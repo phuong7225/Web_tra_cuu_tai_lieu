@@ -68,3 +68,4 @@ function requireRole(...allowedRoles) {
 }
 
 module.exports = { requireAuth, optionalAuth, requireRole };
+

@@ -276,3 +276,4 @@ async function askChatbot({ db, userId, sessionId, message }) {
 }
 
 module.exports = { askChatbot };
+

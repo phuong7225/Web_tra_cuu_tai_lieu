@@ -179,3 +179,4 @@ function initDatabase(dbPath) {
 }
 
 module.exports = { initDatabase };
+

@@ -38,3 +38,4 @@ Base URL mặc định: `http://localhost:5000/api`
 - `GET /api/admin/stats`
 - `GET /api/admin/users`
 - `PATCH /api/admin/users/:id/status` — `{ status: "active" | "locked" }`
+

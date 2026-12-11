@@ -27,3 +27,4 @@ INSERT INTO books (id, isbn, title, author, publisher, publish_year, category_id
   (13, '978-604-0-00501-9', 'An toàn và bảo mật ứng dụng Web', 'Nguyễn Hoàng Dũng', 'NXB Bách Khoa', 2024, 5, 'E1-01', 'Phòng chống OWASP Top 10, SQL Injection, XSS, CSRF và bảo mật JWT.', 3, 2),
   (14, '978-604-0-00502-6', 'Mạng máy tính căn bản và nâng cao', 'Andrew S. Tanenbaum', 'Pearson', 2022, 5, 'E1-02', 'Mô hình TCP/IP, HTTP/HTTPS, DNS và phân tích gói tin mạng.', 2, 2),
   (15, '978-604-0-00601-6', 'Agile & Scrum trong doanh nghiệp phần mềm', 'Ken Schwaber', 'NXB Lao Động', 2023, 6, 'F1-01', 'Cách tổ chức Sprint, Product Backlog, Daily Standup và đánh giá Sprint Review.', 4, 4);
+

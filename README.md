@@ -23,3 +23,4 @@ Nếu muốn bật Chatbot AI dùng Gemini thật, tạo file `server/.env` từ
 - `production`: Nhánh triển khai bản Demo
 - `dev`: Nhánh tích hợp chung của nhóm
 - `feature/<ten-thanh-vien>-<tinh-nang>`: Nhánh phát triển cá nhân
+
