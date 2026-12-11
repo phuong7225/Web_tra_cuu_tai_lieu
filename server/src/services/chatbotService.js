@@ -19,16 +19,14 @@ function normalizeText(value) {
     .trim();
 }
 
-function searchBooksInDb(db, keyword) {
-  const rows = db
-    .prepare(
-      `SELECT b.id, b.isbn, b.title, b.author, b.publish_year, b.shelf_location, b.available_copies, b.total_copies,
-              c.code AS category_code, c.name AS category_name
-       FROM books b
-       JOIN categories c ON b.category_id = c.id
-       ORDER BY b.available_copies DESC, b.id ASC`
-    )
-    .all();
+async function searchBooksInDb(db, keyword) {
+  const rows = await db.queryAll(
+    `SELECT b.id, b.isbn, b.title, b.author, b.publish_year, b.shelf_location, b.available_copies, b.total_copies,
+            c.code AS category_code, c.name AS category_name
+     FROM books b
+     JOIN categories c ON b.category_id = c.id
+     ORDER BY b.available_copies DESC, b.id ASC`
+  );
 
   const clean = normalizeText(keyword);
   if (!clean) {
@@ -61,18 +59,17 @@ function searchBooksInDb(db, keyword) {
   return scored.slice(0, 5).map((entry) => entry.row);
 }
 
-function getUserBorrowsInDb(db, userId) {
+async function getUserBorrowsInDb(db, userId) {
   if (!userId) return [];
-  return db
-    .prepare(
-      `SELECT br.id, br.status, br.pickup_date, br.due_date, b.title
-       FROM borrow_requests br
-       JOIN borrow_items bi ON br.id = bi.borrow_request_id
-       JOIN books b ON bi.book_id = b.id
-       WHERE br.user_id = ? AND br.status IN ('pending', 'approved', 'borrowed')
-       ORDER BY br.id DESC`
-    )
-    .all(userId);
+  return db.queryAll(
+    `SELECT br.id, br.status, br.pickup_date, br.due_date, b.title
+     FROM borrow_requests br
+     JOIN borrow_items bi ON br.id = bi.borrow_request_id
+     JOIN books b ON bi.book_id = b.id
+     WHERE br.user_id = ? AND br.status IN ('pending', 'approved', 'borrowed')
+     ORDER BY br.id DESC`,
+    [userId]
+  );
 }
 
 async function callGeminiWithTools({ db, userId, message }) {
@@ -145,13 +142,13 @@ ${LIBRARY_RULES}`,
     const { name, args } = fnPart.functionCall;
     let toolResult;
     if (name === 'search_library_books') {
-      const books = searchBooksInDb(db, args?.keyword || message);
+      const books = await searchBooksInDb(db, args?.keyword || message);
       suggestedBooks = books;
       toolResult = { books };
     } else if (name === 'check_my_borrows') {
       toolResult = {
         authenticated: Boolean(userId),
-        borrows: getUserBorrowsInDb(db, userId),
+        borrows: await getUserBorrowsInDb(db, userId),
       };
     } else {
       toolResult = { error: 'Unknown tool' };
@@ -173,7 +170,7 @@ ${LIBRARY_RULES}`,
   return null;
 }
 
-function buildLocalReply(db, userId, message) {
+async function buildLocalReply(db, userId, message) {
   const norm = normalizeText(message);
 
   if (norm.includes('gio') && (norm.includes('mo cua') || norm.includes('lam viec'))) {
@@ -201,7 +198,7 @@ function buildLocalReply(db, userId, message) {
         mode: 'local-rules',
       };
     }
-    const borrows = getUserBorrowsInDb(db, userId);
+    const borrows = await getUserBorrowsInDb(db, userId);
     if (borrows.length === 0) {
       return {
         reply: 'Hiện tại bạn chưa có phiếu đặt mượn hay cuốn sách nào đang mượn.',
@@ -209,7 +206,9 @@ function buildLocalReply(db, userId, message) {
         mode: 'local-db',
       };
     }
-    const lines = borrows.map((b) => `- ${b.title} (Trạng thái: ${b.status}${b.due_date ? `, hạn trả: ${b.due_date}` : ''})`);
+    const lines = borrows.map(
+      (b) => `- ${b.title} (Trạng thái: ${b.status}${b.due_date ? `, hạn trả: ${b.due_date}` : ''})`
+    );
     return {
       reply: `Danh sách tài liệu của bạn hiện tại:\n${lines.join('\n')}`,
       suggestedBooks: [],
@@ -217,7 +216,7 @@ function buildLocalReply(db, userId, message) {
     };
   }
 
-  const books = searchBooksInDb(db, message);
+  const books = await searchBooksInDb(db, message);
   if (books.length === 0) {
     return {
       reply:
@@ -242,12 +241,12 @@ function buildLocalReply(db, userId, message) {
 }
 
 async function askChatbot({ db, userId, sessionId, message }) {
-  db.prepare('INSERT INTO chat_logs (user_id, session_id, sender, message) VALUES (?, ?, ?, ?)').run(
+  await db.execute('INSERT INTO chat_logs (user_id, session_id, sender, message) VALUES (?, ?, ?, ?)', [
     userId || null,
     sessionId,
     'user',
-    message
-  );
+    message,
+  ]);
 
   let result = null;
   if (env.geminiApiKey) {
@@ -259,13 +258,14 @@ async function askChatbot({ db, userId, sessionId, message }) {
   }
 
   if (!result) {
-    result = buildLocalReply(db, userId, message);
+    result = await buildLocalReply(db, userId, message);
   }
 
   const suggestedIds = JSON.stringify(result.suggestedBooks.map((b) => b.id));
-  db.prepare(
-    'INSERT INTO chat_logs (user_id, session_id, sender, message, suggested_book_ids) VALUES (?, ?, ?, ?, ?)'
-  ).run(userId || null, sessionId, 'bot', result.reply, suggestedIds);
+  await db.execute(
+    'INSERT INTO chat_logs (user_id, session_id, sender, message, suggested_book_ids) VALUES (?, ?, ?, ?, ?)',
+    [userId || null, sessionId, 'bot', result.reply, suggestedIds]
+  );
 
   return {
     session_id: sessionId,
@@ -276,4 +276,3 @@ async function askChatbot({ db, userId, sessionId, message }) {
 }
 
 module.exports = { askChatbot };
-

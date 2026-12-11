@@ -9,7 +9,7 @@ function extractToken(req) {
   return header.slice(7).trim();
 }
 
-function requireAuth(req, res, next) {
+async function requireAuth(req, res, next) {
   const token = extractToken(req);
   if (!token) {
     return res.status(401).json({ error: 'Vui lòng đăng nhập (thiếu Bearer token).' });
@@ -18,9 +18,10 @@ function requireAuth(req, res, next) {
   try {
     const payload = jwt.verify(token, env.jwtSecret);
     const db = req.app.locals.db;
-    const user = db
-      .prepare('SELECT id, student_code, full_name, email, phone, role, status FROM users WHERE id = ?')
-      .get(payload.sub);
+    const user = await db.queryOne(
+      'SELECT id, student_code, full_name, email, phone, role, status FROM users WHERE id = ?',
+      [payload.sub]
+    );
 
     if (!user) {
       return res.status(401).json({ error: 'Tài khoản không tồn tại.' });
@@ -31,12 +32,12 @@ function requireAuth(req, res, next) {
 
     req.user = user;
     return next();
-  } catch (err) {
+  } catch (_err) {
     return res.status(401).json({ error: 'Token không hợp lệ hoặc đã hết hạn.' });
   }
 }
 
-function optionalAuth(req, _res, next) {
+async function optionalAuth(req, _res, next) {
   const token = extractToken(req);
   if (!token) {
     req.user = null;
@@ -46,9 +47,10 @@ function optionalAuth(req, _res, next) {
   try {
     const payload = jwt.verify(token, env.jwtSecret);
     const db = req.app.locals.db;
-    req.user =
-      db.prepare('SELECT id, student_code, full_name, email, role, status FROM users WHERE id = ?').get(payload.sub) ||
-      null;
+    req.user = await db.queryOne(
+      'SELECT id, student_code, full_name, email, phone, role, status FROM users WHERE id = ?',
+      [payload.sub]
+    );
   } catch (_err) {
     req.user = null;
   }
@@ -68,4 +70,3 @@ function requireRole(...allowedRoles) {
 }
 
 module.exports = { requireAuth, optionalAuth, requireRole };
-

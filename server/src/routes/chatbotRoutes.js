@@ -2,11 +2,14 @@ const crypto = require('crypto');
 const express = require('express');
 const { optionalAuth } = require('../middleware/auth');
 const { askChatbot } = require('../services/chatbotService');
+const { asyncHandler } = require('../utils/asyncHandler');
 
 const router = express.Router();
 
-router.post('/ask', optionalAuth, async (req, res, next) => {
-  try {
+router.post(
+  '/ask',
+  optionalAuth,
+  asyncHandler(async (req, res) => {
     const { message, session_id } = req.body || {};
     if (!message || !String(message).trim()) {
       return res.status(400).json({ error: 'Vui lòng nhập nội dung câu hỏi.' });
@@ -21,26 +24,26 @@ router.post('/ask', optionalAuth, async (req, res, next) => {
     });
 
     return res.json({ data: result });
-  } catch (err) {
-    return next(err);
-  }
-});
+  })
+);
 
-router.get('/history', optionalAuth, (req, res) => {
-  const sessionId = String(req.query.session_id || '').trim();
-  if (!sessionId) {
-    return res.status(400).json({ error: 'Thiếu tham số session_id.' });
-  }
+router.get(
+  '/history',
+  optionalAuth,
+  asyncHandler(async (req, res) => {
+    const sessionId = String(req.query.session_id || '').trim();
+    if (!sessionId) {
+      return res.status(400).json({ error: 'Thiếu tham số session_id.' });
+    }
 
-  const db = req.app.locals.db;
-  const rows = db
-    .prepare(
-      'SELECT id, session_id, sender, message, suggested_book_ids, created_at FROM chat_logs WHERE session_id = ? ORDER BY id ASC'
-    )
-    .all(sessionId);
+    const db = req.app.locals.db;
+    const rows = await db.queryAll(
+      'SELECT id, session_id, sender, message, suggested_book_ids, created_at FROM chat_logs WHERE session_id = ? ORDER BY id ASC',
+      [sessionId]
+    );
 
-  return res.json({ data: rows });
-});
+    return res.json({ data: rows });
+  })
+);
 
 module.exports = router;
-

@@ -1,11 +1,86 @@
 const fs = require('fs');
 const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
+const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 
-const SCHEMA_SQL = `
-  PRAGMA foreign_keys = ON;
+const MYSQL_TABLES = [
+  `CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_code VARCHAR(30) UNIQUE NOT NULL,
+    full_name VARCHAR(120) NOT NULL,
+    email VARCHAR(120) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NULL,
+    role ENUM('reader', 'librarian', 'admin') NOT NULL DEFAULT 'reader',
+    status ENUM('active', 'locked') NOT NULL DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  )`,
+  `CREATE TABLE IF NOT EXISTS categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(20) UNIQUE NOT NULL,
+    name VARCHAR(120) NOT NULL,
+    description TEXT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS books (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    isbn VARCHAR(30) UNIQUE NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    author VARCHAR(180) NOT NULL,
+    publisher VARCHAR(150) NOT NULL,
+    publish_year INT NOT NULL,
+    category_id INT NOT NULL,
+    shelf_location VARCHAR(50) NOT NULL,
+    description TEXT NULL,
+    cover_url VARCHAR(500) NULL,
+    total_copies INT NOT NULL DEFAULT 1,
+    available_copies INT NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_books_category FOREIGN KEY (category_id) REFERENCES categories(id) ON UPDATE CASCADE ON DELETE RESTRICT
+  )`,
+  `CREATE TABLE IF NOT EXISTS book_copies (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    book_id INT NOT NULL,
+    barcode VARCHAR(50) UNIQUE NOT NULL,
+    status ENUM('available', 'reserved', 'borrowed', 'damaged') NOT NULL DEFAULT 'available',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_copies_book FOREIGN KEY (book_id) REFERENCES books(id) ON UPDATE CASCADE ON DELETE CASCADE
+  )`,
+  `CREATE TABLE IF NOT EXISTS borrow_requests (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    pickup_date DATE NOT NULL,
+    due_date DATE NULL,
+    return_date DATE NULL,
+    status ENUM('pending', 'approved', 'borrowed', 'returned', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
+    renew_count INT NOT NULL DEFAULT 0,
+    note VARCHAR(255) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_borrows_user FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT
+  )`,
+  `CREATE TABLE IF NOT EXISTS borrow_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    borrow_request_id INT NOT NULL,
+    book_id INT NOT NULL,
+    book_copy_id INT NULL,
+    CONSTRAINT fk_items_request FOREIGN KEY (borrow_request_id) REFERENCES borrow_requests(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT fk_items_book FOREIGN KEY (book_id) REFERENCES books(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT fk_items_copy FOREIGN KEY (book_copy_id) REFERENCES book_copies(id) ON UPDATE CASCADE ON DELETE SET NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS chat_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NULL,
+    session_id VARCHAR(100) NOT NULL,
+    sender ENUM('user', 'bot') NOT NULL,
+    message TEXT NOT NULL,
+    suggested_book_ids JSON NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_chat_user FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE SET NULL
+  )`,
+];
 
+const SQLITE_SCHEMA = `
+  PRAGMA foreign_keys = ON;
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     student_code TEXT UNIQUE NOT NULL,
@@ -17,14 +92,12 @@ const SCHEMA_SQL = `
     status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'locked')),
     created_at TEXT DEFAULT (datetime('now'))
   );
-
   CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     code TEXT UNIQUE NOT NULL,
     name TEXT NOT NULL,
     description TEXT
   );
-
   CREATE TABLE IF NOT EXISTS books (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     isbn TEXT UNIQUE NOT NULL,
@@ -41,7 +114,6 @@ const SCHEMA_SQL = `
     created_at TEXT DEFAULT (datetime('now')),
     FOREIGN KEY (category_id) REFERENCES categories(id) ON UPDATE CASCADE ON DELETE RESTRICT
   );
-
   CREATE TABLE IF NOT EXISTS book_copies (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     book_id INTEGER NOT NULL,
@@ -50,7 +122,6 @@ const SCHEMA_SQL = `
     created_at TEXT DEFAULT (datetime('now')),
     FOREIGN KEY (book_id) REFERENCES books(id) ON UPDATE CASCADE ON DELETE CASCADE
   );
-
   CREATE TABLE IF NOT EXISTS borrow_requests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
@@ -63,7 +134,6 @@ const SCHEMA_SQL = `
     created_at TEXT DEFAULT (datetime('now')),
     FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT
   );
-
   CREATE TABLE IF NOT EXISTS borrow_items (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     borrow_request_id INTEGER NOT NULL,
@@ -73,7 +143,6 @@ const SCHEMA_SQL = `
     FOREIGN KEY (book_id) REFERENCES books(id) ON UPDATE CASCADE ON DELETE RESTRICT,
     FOREIGN KEY (book_copy_id) REFERENCES book_copies(id) ON UPDATE CASCADE ON DELETE SET NULL
   );
-
   CREATE TABLE IF NOT EXISTS chat_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER,
@@ -113,70 +182,165 @@ const SEED_BOOKS = [
   ['978-604-0-00601-6', 'Agile & Scrum trong doanh nghiệp phần mềm', 'Ken Schwaber', 'NXB Lao Động', 2023, 6, 'F1-01', 'Cách tổ chức Sprint, Product Backlog, Daily Standup và đánh giá Sprint Review.', 4],
 ];
 
-/**
- * Initialize SQLite database, create tables, and seed initial data once.
- */
-function initDatabase(dbPath) {
+function createSqliteAdapter(dbPath) {
   if (dbPath !== ':memory:') {
-    const dir = path.dirname(dbPath);
-    fs.mkdirSync(dir, { recursive: true });
+    fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+  }
+  const rawDb = new DatabaseSync(dbPath);
+  rawDb.exec(SQLITE_SCHEMA);
+
+  const makeRunner = () => ({
+    async queryOne(sql, params = []) {
+      return rawDb.prepare(sql).get(...params) || null;
+    },
+    async queryAll(sql, params = []) {
+      return rawDb.prepare(sql).all(...params);
+    },
+    async execute(sql, params = []) {
+      const info = rawDb.prepare(sql).run(...params);
+      return {
+        insertId: info.lastInsertRowid !== undefined ? Number(info.lastInsertRowid) : 0,
+        affectedRows: Number(info.changes || 0),
+      };
+    },
+  });
+
+  const base = makeRunner();
+  return {
+    client: 'sqlite',
+    ...base,
+    async transaction(fn) {
+      rawDb.exec('BEGIN IMMEDIATE');
+      try {
+        const result = await fn(base);
+        rawDb.exec('COMMIT');
+        return result;
+      } catch (err) {
+        rawDb.exec('ROLLBACK');
+        throw err;
+      }
+    },
+    async close() {
+      rawDb.close();
+    },
+  };
+}
+
+async function createMysqlAdapter(mysqlConfig) {
+  const bootstrapConn = await mysql.createConnection({
+    host: mysqlConfig.host,
+    port: mysqlConfig.port,
+    user: mysqlConfig.user,
+    password: mysqlConfig.password,
+  });
+  await bootstrapConn.query(
+    `CREATE DATABASE IF NOT EXISTS \`${mysqlConfig.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+  );
+  await bootstrapConn.end();
+
+  const pool = mysql.createPool({
+    host: mysqlConfig.host,
+    port: mysqlConfig.port,
+    user: mysqlConfig.user,
+    password: mysqlConfig.password,
+    database: mysqlConfig.database,
+    waitForConnections: true,
+    connectionLimit: 10,
+    dateStrings: true,
+  });
+
+  for (const ddl of MYSQL_TABLES) {
+    await pool.query(ddl);
   }
 
-  const db = new DatabaseSync(dbPath);
-  db.exec(SCHEMA_SQL);
+  const wrapConn = (conn) => ({
+    async queryOne(sql, params = []) {
+      const [rows] = await conn.query(sql, params);
+      return rows[0] || null;
+    },
+    async queryAll(sql, params = []) {
+      const [rows] = await conn.query(sql, params);
+      return rows;
+    },
+    async execute(sql, params = []) {
+      const [result] = await conn.query(sql, params);
+      return {
+        insertId: Number(result.insertId || 0),
+        affectedRows: Number(result.affectedRows || 0),
+      };
+    },
+  });
 
-  const userCount = db.prepare('SELECT COUNT(*) AS count FROM users').get().count;
-  if (userCount === 0) {
+  const poolRunner = wrapConn(pool);
+  return {
+    client: 'mysql',
+    ...poolRunner,
+    async transaction(fn) {
+      const conn = await pool.getConnection();
+      await conn.beginTransaction();
+      try {
+        const result = await fn(wrapConn(conn));
+        await conn.commit();
+        return result;
+      } catch (err) {
+        await conn.rollback();
+        throw err;
+      } finally {
+        conn.release();
+      }
+    },
+    async close() {
+      await pool.end();
+    },
+  };
+}
+
+async function seedIfEmpty(db) {
+  const userRow = await db.queryOne('SELECT COUNT(*) AS count FROM users');
+  if (Number(userRow.count) === 0) {
     const defaultPassHash = bcrypt.hashSync('123456', 10);
-    const insertUser = db.prepare(
-      'INSERT INTO users (student_code, full_name, email, password_hash, phone, role) VALUES (?, ?, ?, ?, ?, ?)'
-    );
-    insertUser.run('ADMIN01', 'Nguyễn Anh Phương (Admin)', 'admin@library.edu.vn', defaultPassHash, '0123456789', 'admin');
-    insertUser.run('LIB01', 'Thủ thư Thư viện', 'thuthu@library.edu.vn', defaultPassHash, '0909000111', 'librarian');
-    insertUser.run('2380601786', 'Sinh viên Mẫu', 'sinhvien@library.edu.vn', defaultPassHash, '0909322403', 'reader');
+    const sql =
+      'INSERT INTO users (student_code, full_name, email, password_hash, phone, role) VALUES (?, ?, ?, ?, ?, ?)';
+    await db.execute(sql, ['ADMIN01', 'Nguyễn Anh Phương (Admin)', 'admin@library.edu.vn', defaultPassHash, '0123456789', 'admin']);
+    await db.execute(sql, ['LIB01', 'Thủ thư Thư viện', 'thuthu@library.edu.vn', defaultPassHash, '0909000111', 'librarian']);
+    await db.execute(sql, ['2380601786', 'Sinh viên Mẫu', 'sinhvien@library.edu.vn', defaultPassHash, '0909322403', 'reader']);
   }
 
-  const catCount = db.prepare('SELECT COUNT(*) AS count FROM categories').get().count;
-  if (catCount === 0) {
-    const insertCat = db.prepare('INSERT INTO categories (code, name, description) VALUES (?, ?, ?)');
+  const catRow = await db.queryOne('SELECT COUNT(*) AS count FROM categories');
+  if (Number(catRow.count) === 0) {
     for (const cat of SEED_CATEGORIES) {
-      insertCat.run(...cat);
+      await db.execute('INSERT INTO categories (code, name, description) VALUES (?, ?, ?)', cat);
     }
   }
 
-  const bookCount = db.prepare('SELECT COUNT(*) AS count FROM books').get().count;
-  if (bookCount === 0) {
-    const insertBook = db.prepare(
-      `INSERT INTO books
-        (isbn, title, author, publisher, publish_year, category_id, shelf_location, description, total_copies, available_copies)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    );
-    const insertCopy = db.prepare('INSERT INTO book_copies (book_id, barcode, status) VALUES (?, ?, ?)');
-
-    SEED_BOOKS.forEach((book, idx) => {
-      const [isbn, title, author, publisher, publishYear, categoryId, shelfLocation, description, totalCopies] = book;
-      const result = insertBook.run(
-        isbn,
-        title,
-        author,
-        publisher,
-        publishYear,
-        categoryId,
-        shelfLocation,
-        description,
-        totalCopies,
-        totalCopies
+  const bookRow = await db.queryOne('SELECT COUNT(*) AS count FROM books');
+  if (Number(bookRow.count) === 0) {
+    for (let idx = 0; idx < SEED_BOOKS.length; idx += 1) {
+      const [isbn, title, author, publisher, publishYear, categoryId, shelfLocation, description, totalCopies] =
+        SEED_BOOKS[idx];
+      const res = await db.execute(
+        `INSERT INTO books
+          (isbn, title, author, publisher, publish_year, category_id, shelf_location, description, total_copies, available_copies)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [isbn, title, author, publisher, publishYear, categoryId, shelfLocation, description, totalCopies, totalCopies]
       );
-      const bookId = Number(result.lastInsertRowid);
       for (let i = 1; i <= totalCopies; i += 1) {
         const barcode = `LIB-${String(idx + 1).padStart(3, '0')}-${String(i).padStart(2, '0')}`;
-        insertCopy.run(bookId, barcode, 'available');
+        await db.execute('INSERT INTO book_copies (book_id, barcode, status) VALUES (?, ?, ?)', [
+          res.insertId,
+          barcode,
+          'available',
+        ]);
       }
-    });
+    }
   }
+}
 
+async function initDatabase(options) {
+  const client = options.dbClient || 'sqlite';
+  const db = client === 'mysql' ? await createMysqlAdapter(options.mysql) : createSqliteAdapter(options.dbPath);
+  await seedIfEmpty(db);
   return db;
 }
 
 module.exports = { initDatabase };
-

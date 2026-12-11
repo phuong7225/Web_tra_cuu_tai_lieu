@@ -12,7 +12,7 @@ describe('OPAC Library & Chatbot Backend API', () => {
   let createdBorrowId;
 
   before(async () => {
-    db = initDatabase(':memory:');
+    db = await initDatabase({ dbClient: 'sqlite', dbPath: ':memory:' });
     const app = createApp(db);
     await new Promise((resolve) => {
       server = app.listen(0, '127.0.0.1', () => {
@@ -25,7 +25,7 @@ describe('OPAC Library & Chatbot Backend API', () => {
 
   after(async () => {
     await new Promise((resolve) => server.close(resolve));
-    db.close();
+    await db.close();
   });
 
   async function request(path, { method = 'GET', token, body } = {}) {
@@ -157,4 +157,3 @@ describe('OPAC Library & Chatbot Backend API', () => {
     assert.equal(history.json.data.length, 4);
   });
 });
-
