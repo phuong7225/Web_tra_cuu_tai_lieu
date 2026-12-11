@@ -19,7 +19,7 @@ KẾ HOẠCH TRIỂN KHAI & PHÂN CÔNG CÔNG VIỆC DỰ ÁN CNTT
 2. THÀNH VIÊN NHÓM & VAI TRÒ CHỐT
 --------------------------------------------------------------------------------
 [TV2] Nguyễn Anh Phương (NHÓM TRƯỞNG | Backend Developer / Tech Lead)
-  - MSSV : 2380601786 | SĐT: 0123456789 | Email: phuong7225@gmai.com (kiểm tra lại @gmail.com)
+  - MSSV : 2380601786 | SĐT: 0123456789 | Email: phuong7225@gmail.com
   - Vai trò chính: Kiến trúc hệ thống, Database, Backend API, tích hợp Chatbot AI
     (phương án gọn), quản trị GitHub/branch, review code, triển khai Deploy,
     chịu trách nhiệm rà soát chung hồ sơ nhóm.
@@ -31,7 +31,7 @@ KẾ HOẠCH TRIỂN KHAI & PHÂN CÔNG CÔNG VIỆC DỰ ÁN CNTT
     tích hợp API Backend, hỗ trợ quay Video Demo.
 
 [TV3] Huỳnh Hồng Tài (QA/QC - Tester)
-  - MSSV : 2380601939 | SĐT: 0838270927 | Email: huynhtaijg123456@gmail.com
+  - MSSV : 2380601939 | SĐT: 0838270927 | Email: huynhtaikg123456@gmail.com
   - Vai trò chính: Lập Test Plan, viết Manual Test Case (20-30 cases), xây dựng
     Auto Test API bằng Postman (Collection + Test Scripts), kiểm thử Chatbot AI,
     log & theo dõi Bug trên Jira, xuất Test Report.
