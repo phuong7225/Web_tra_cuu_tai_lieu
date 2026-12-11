@@ -1,0 +1,352 @@
+================================================================================
+KẾ HOẠCH TRIỂN KHAI & PHÂN CÔNG CÔNG VIỆC DỰ ÁN CNTT
+ĐỀ TÀI: WEBSITE TRA CỨU TÀI LIỆU (OPAC) VÀ ĐẶT MƯỢN CHO THƯ VIỆN TRƯỜNG
+       TÍCH HỢP CHATBOT AI (WEB APP FRONTEND + BACKEND API)
+================================================================================
+
+1. THÔNG TIN CHUNG DỰ ÁN
+--------------------------------------------------------------------------------
+- Học phần      : Quản lý dự án CNTT (Chuyên ngành Công nghệ phần mềm)
+- Thời gian     : 17/11/2026 - 14/01/2027 (08 tuần = 08 Sprint)
+- Reporting Day : 10/12/2026 (Mốc đánh giá tiến độ & tính chỉ số EVM)
+- Nộp LMS       : Trước 13/12/2026 (từng sinh viên nộp báo cáo & sản phẩm)
+- Kiểm tra GK   : 14/12/2026 (Bài 1 - 5: Chương 1, 2, 3 + nền tảng sản phẩm)
+- Email GV      : nhtrung0911@gmail.com (chia sẻ quyền Jira, GitHub, Figma, Drive)
+- Tình trạng    : Nhóm bắt đầu triển khai thực tế từ 11/12/2026 -> cần chạy bù
+                  gấp các đầu việc Sprint 1-4 để kịp mốc 13-14/12/2026 và giữ
+                  đúng tiến độ Sprint 5-8 tới 14/01/2027.
+
+2. THÀNH VIÊN NHÓM & VAI TRÒ CHỐT
+--------------------------------------------------------------------------------
+[TV2] Nguyễn Anh Phương (NHÓM TRƯỞNG | Backend Developer / Tech Lead)
+  - MSSV : 2380601786 | SĐT: 0123456789 | Email: phuong7225@gmai.com (kiểm tra lại @gmail.com)
+  - Vai trò chính: Kiến trúc hệ thống, Database, Backend API, tích hợp Chatbot AI
+    (phương án gọn), quản trị GitHub/branch, review code, triển khai Deploy,
+    chịu trách nhiệm rà soát chung hồ sơ nhóm.
+
+[TV1] Phạm Nguyễn Trường Thiện (Frontend Developer)
+  - MSSV : 2380605551 | SĐT: 0909322403 | Email: truongthien0025@gmail.com
+  - Vai trò chính: Hoàn thiện UI Kit & Prototype trên Figma (từ Wireframe của BA),
+    code toàn bộ giao diện Web App (OPAC, Đặt mượn, Chatbot Widget, Admin),
+    tích hợp API Backend, hỗ trợ quay Video Demo.
+
+[TV3] Huỳnh Hồng Tài (QA/QC - Tester)
+  - MSSV : 2380601939 | SĐT: 0838270927 | Email: huynhtaijg123456@gmail.com
+  - Vai trò chính: Lập Test Plan, viết Manual Test Case (20-30 cases), xây dựng
+    Auto Test API bằng Postman (Collection + Test Scripts), kiểm thử Chatbot AI,
+    log & theo dõi Bug trên Jira, xuất Test Report.
+
+[TV4] Trương Minh Trí (Business Analyst / BA + UI Wireframe + Tri thức AI)
+  - MSSV : 2380602325 | SĐT: 0931606167 | Email: minhtri0943@gmail.com
+  - Vai trò chính: Khảo sát nghiệp vụ, viết SRS, vẽ UML (Use Case, Activity,
+    Sequence, Class), phác thảo Wireframe Figma, chuẩn bị dữ liệu sách mẫu
+    (Seed Data) & kịch bản/quy định thư viện (Knowledge Base) cho Chatbot AI,
+    viết Chương 2 (Problem Statement, Scope, WBS Dictionary).
+
+[TV5] Nguyễn Hồng Lĩnh Nhân (Project Manager / PM)
+  - MSSV : 2280602173 | SĐT: 0912800139 | Email: nguyenhonglinhnhan@gmail.com
+  - Vai trò chính: Vận hành Jira (8 Sprint), lập WBS trên MS Project/Excel,
+    lập Sơ đồ mạng PERT (Forward/Backward Pass, Đường găng, Đường ngắn nhất),
+    vẽ Gantt Chart, tính EVM (PV, EV, AC, CV, SV, CPI, SPI) & S-Curve tại
+    Reporting Day 10/12/2026 và cuối kỳ, chủ trì tổng hợp Báo cáo 20-50 trang
+    & Slide thuyết trình, hỗ trợ UAT.
+
+3. CÔNG CỤ & QUY TẮC LÀM VIỆC NHÓM
+--------------------------------------------------------------------------------
+- Giao tiếp (Communication): Nhóm Zalo (chốt lịch họp nhanh mỗi 2 ngày/lần,
+  chụp màn hình minh chứng trao đổi công việc đưa vào báo cáo Chương 1).
+- Quản lý công việc        : Jira (tạo 08 Sprint từ 17/11/2026 - 14/01/2027,
+  mỗi thành viên có tài khoản riêng để cập nhật trạng thái To Do / In Progress /
+  Done; xuất dữ liệu không nén).
+- Quản lý mã nguồn GitHub  : Mô hình nhánh bắt buộc theo yêu cầu môn học:
+    + main        : Nhánh gốc ổn định
+    + production  : Nhánh chạy bản Demo / Deploy chính thức
+    + dev         : Nhánh tích hợp code của cả nhóm
+    + feature/<ten-tv>-<chuc-nang> : Nhánh làm việc riêng của từng thành viên
+      (VD: feature/thien-opac-ui, feature/phuong-chatbot-api)
+- Thiết kế UI/UX           : Figma (Wireframe -> UI Design -> Prototype).
+- Quản lý tiến độ/chi phí  : Microsoft Project / Excel (WBS, Gantt, PERT, EVM).
+- Tài liệu & Lưu trữ       : Word/PDF (20-50 trang), PowerPoint, OneDrive/Drive.
+- Quyền truy cập           : Add email nhtrung0911@gmail.com vào Jira, GitHub,
+  Figma và thư mục Drive/OneDrive ngay khi khởi tạo.
+
+4. PHẠM VI CHỨC NĂNG HỆ THỐNG (M1 - M6) & PHƯƠNG ÁN CHATBOT GỌN
+--------------------------------------------------------------------------------
+[M1] Xác thực & Tài khoản
+  - Đăng ký, đăng nhập (Sinh viên / Thủ thư / Admin), JWT Token, phân quyền.
+  - Quản lý hồ sơ cá nhân, đổi mật khẩu, xem thông tin thẻ bạn đọc.
+
+[M2] Tra cứu tài liệu (OPAC)
+  - Tìm kiếm nhanh theo từ khóa (Tên sách, Tác giả, ISBN, Nhà xuất bản).
+  - Tìm kiếm nâng cao (Lọc theo Danh mục/Chuyên ngành, Năm XB, Trạng thái
+    Còn/Hết sách).
+  - Xem chi tiết đầu sách: Ảnh bìa, mô tả, vị trí kệ, tổng số bản & số bản còn.
+
+[M3] Giỏ sách & Đặt mượn (Circulation / Booking)
+  - Thêm sách vào danh sách chờ mượn (giới hạn tối đa theo quy định, VD: 5 cuốn).
+  - Tạo phiếu đặt mượn online & chọn ngày hẹn đến thư viện nhận sách.
+  - Theo dõi trạng thái phiếu (Chờ duyệt / Đã duyệt / Đang mượn / Đã trả / Hủy).
+  - Gia hạn thời gian mượn online (1 lần nếu chưa quá hạn) & xem lịch sử mượn.
+
+[M4] Chatbot AI hỗ trợ tra cứu (PHƯƠNG ÁN GỌN)
+  - Kiến trúc gọn: Backend gọi LLM API (Gemini API hoặc OpenAI API) kết hợp
+    Function Calling / truy vấn SQL trực tiếp vào CSDL OPAC + System Prompt
+    chứa sẵn Quy định thư viện (giờ mở cửa, hạn mức mượn, cách gia hạn, phạt
+    quá hạn).
+  - Tính năng:
+    1. Hỏi đáp quy định, quy trình mượn/trả sách của thư viện.
+    2. Tìm kiếm & gợi ý sách bằng ngôn ngữ tự nhiên (VD: "Tìm giúp mình sách
+       về quản lý dự án phần mềm còn trong thư viện").
+    3. Trả về tên sách, vị trí kệ, tình trạng còn/hết kèm link dẫn thẳng tới
+       trang chi tiết sách.
+    4. Lưu lịch sử hội thoại theo phiên người dùng.
+
+[M5] Quản trị Thư viện (Admin / Thủ thư)
+  - Quản lý Danh mục & Đầu sách (Thêm / Sửa / Xóa / Cập nhật số lượng bản).
+  - Quản lý Phiếu đặt mượn: Duyệt phiếu / Từ chối / Xác nhận đã giao sách /
+    Xác nhận trả sách.
+  - Quản lý Bạn đọc (Xem danh sách, khóa/mở tài khoản nếu vi phạm).
+  - Dashboard thống kê cơ bản: Tổng đầu sách, lượt đặt mượn, top sách mượn nhiều.
+
+[M6] Phi chức năng, Kiểm thử & Triển khai (Testing & Deploy)
+  - Bảo mật API (hash mật khẩu bcrypt, JWT, validate input), phân trang nhanh.
+  - Test tự động API (Postman Collection) + Test thủ công (Manual Test Case).
+  - Môi trường chạy local chuẩn hóa (Laragon hoặc Docker Compose) và Deploy
+    bản Demo online (Hosting/Vercel/Render + tên miền/subdomain) + Video Demo.
+
+5. KẾ HOẠCH HÀNH ĐỘNG KHẨN CẤP (CHẠY BÙ MỐC REPORTING DAY 10/12 & GK 14/12/2026)
+--------------------------------------------------------------------------------
+Vì nhóm bắt đầu từ 11/12/2026, sát hạn nộp LMS (< 13/12/2026) và Giữa kỳ
+(14/12/2026), cả nhóm cần chia làm 2 nhịp:
+  - NHỊP 1 (11/12 - 13/12/2026): Hoàn thành trọn vẹn hồ sơ Sprint 1-4 (Bài 1-5:
+    Chương 1, 2, 3 + Reporting Day 10/12 + Thiết kế + Code nền tảng bước đầu).
+  - NHỊP 2 (15/12/2026 - 14/01/2027): Hoàn thiện toàn bộ Code (M3, M4, M5),
+    Testing (Manual + Postman), Deploy Demo, Chương 4 (EVM cuối kỳ) & Video.
+
+Lịch chạy gấp 3 ngày đầu (11/12 - 13/12/2026):
+  * Ngày 11/12/2026 (Hôm nay - Khởi tạo đồng bộ):
+    - TV2: Tạo GitHub repo (nhánh main, production, dev), dựng khung Database SQL
+      và khung project BE; add GV nhtrung0911@gmail.com.
+    - TV5: Tạo Jira (8 Sprint từ 17/11/2026 - 14/01/2027), tạo file WBS Excel/
+      MS Project đủ 6 giai đoạn (~134 tasks), add GV nhtrung0911@gmail.com.
+    - TV4: Chốt Phạm vi dự án, Problem Statement, viết SRS rút gọn chuẩn, vẽ
+      Use Case + ERD nghiệp vụ + Wireframe nhanh cho trang Chủ/OPAC/Chi tiết.
+    - TV1: Tạo file Figma (add GV), dựng Design System (màu sắc, font, logo nhóm)
+      và khung Frontend project.
+    - TV3: Thiết lập Postman workspace, đọc SRS từ TV4 để lên khung Test Plan.
+
+  * Ngày 12/12/2026 (Hoàn thiện Thiết kế + Nền tảng Code + Chương 1, 2, 3):
+    - TV2: Code xong API Auth (M1) + API tra cứu OPAC & CRUD sách cơ bản (M2, M5),
+      commit/merge đúng chuẩn Gitflow lên dev.
+    - TV1: Hoàn thiện Figma UI cho M1, M2, M3, M4; code xong giao diện Đăng nhập,
+      Trang chủ OPAC & Chi tiết sách kết nối API thật.
+    - TV4: Hoàn thiện toàn bộ UML (Use Case, Activity, Sequence, Class), WBS
+      Dictionary, nội dung Chương 2; chuẩn bị file Seed Data (~30-50 đầu sách).
+    - TV5: Hoàn thiện Sơ đồ mạng PERT, bảng Forward/Backward Pass, Đường găng,
+      Đường ngắn nhất, Gantt Chart (Chương 3) và số liệu Reporting Day 10/12/2026
+      (PV, EV, AC, CV, SV, CPI, SPI tại cuối Sprint 4); ghép Báo cáo Giữa kỳ.
+    - TV3: Hoàn thiện bộ Manual Test Case cho M1, M2 và viết Postman test đầu tiên
+      cho API Auth & OPAC; log ít nhất 3-5 task/bug lên Jira làm minh chứng.
+
+  * Ngày 13/12/2026 (Chốt & Nộp LMS trước hạn):
+    - TV5 + TV2: Kiểm tra chéo tính thống nhất giữa Báo cáo (Word/PDF), File WBS/
+      MS Project/Excel, Jira (Sprint 1-4 hoàn thành), GitHub commits, Figma.
+    - Cả nhóm (TV1, TV2, TV3, TV4, TV5): Nộp đầy đủ hồ sơ & sản phẩm cá nhân
+      lên LMS trước hạn 13/12/2026; sẵn sàng bảo vệ Giữa kỳ ngày 14/12/2026.
+
+6. LỘ TRÌNH CHI TIẾT 08 SPRINT (17/11/2026 - 14/01/2027) KHỚP 6 GIAI ĐOẠN WBS
+--------------------------------------------------------------------------------
+Tổng quy mô dự kiến: 134 tasks (Khớp chính xác định mức của giảng viên)
+  - GĐ 1. Khảo sát  : 08 tasks (định mức 5-10, ~1 task/ngày)
+  - GĐ 2. Phân tích : 12 tasks (định mức 10-15, ~1 task/ngày)
+  - GĐ 3. Thiết kế  : 24 tasks (định mức 20-30)
+  - GĐ 4. Code      : 48 tasks (định mức 40-60)
+  - GĐ 5. Testing   : 30 tasks (định mức 20-50)
+  - GĐ 6. Deploy    : 12 tasks (định mức 10-20)
+
+Chi tiết theo từng Sprint (mỗi Sprint = 1 tuần):
+  [Sprint 1 | 17/11 - 23/11/2026] - GĐ 1: Khảo sát (8 tasks)
+    - Khảo sát quy trình OPAC & mượn trả thư viện trường; xác định bài toán;
+      lập Project Charter, Scope Statement; phân công RACI; lập WBS khung;
+      khởi tạo Zalo, Jira, GitHub, Figma, Drive.
+
+  [Sprint 2 | 24/11 - 30/11/2026] - GĐ 2: Phân tích (12 tasks)
+    - Viết WBS Dictionary, Scope Baseline; đặc tả yêu cầu SRS (M1-M5); vẽ UML
+      (Use Case, Activity, Sequence, Class); lập danh sách công việc & phụ thuộc;
+      tính PERT (Forward/Backward Pass, Đường găng, Đường ngắn nhất), Gantt Chart.
+
+  [Sprint 3 | 01/12 - 07/12/2026] - GĐ 3: Thiết kế (24 tasks)
+    - Thiết kế Database (ERD, bảng Users, Books, BookCopies, Borrows, ChatLogs);
+      thiết kế API Contract (Swagger/JSON); Wireframe & UI/UX Figma toàn bộ màn
+      hình (OPAC, Chi tiết sách, Giỏ đặt mượn, Chatbot, Admin) + Prototype;
+      thiết kế bộ Prompt & Knowledge Base Chatbot; lập Test Plan & khung Postman.
+
+  [Sprint 4 | 08/12 - 14/12/2026] - GĐ 4: Code Đợt 1 + Reporting Day 10/12 (16 tasks)
+    - Code M1 (Auth BE + FE), M2 (OPAC Search & Filter BE + FE), Seed Data sách,
+      CRUD Sách cơ bản (M5).
+    - Chốt số liệu Reporting Day 10/12/2026 (EVM giữa kỳ) & Nộp LMS / Giữa kỳ.
+
+  [Sprint 5 | 15/12 - 21/12/2026] - GĐ 4: Code Đợt 2 (18 tasks)
+    - Code M3 (Giỏ sách, Đặt mượn, Hạn mức, Gia hạn, Lịch sử mượn - BE + FE).
+    - Code M5 (Thủ thư duyệt mượn/giao/trả sách, quản lý bạn đọc, Dashboard).
+    - QA viết đầy đủ Manual Test Case cho M1-M3, M5 & mở rộng Postman Collection.
+
+  [Sprint 6 | 22/12 - 28/12/2026] - GĐ 4: Code Đợt 3 (AI) + Bắt đầu Test (14 Code + 10 Test)
+    - Code M4 (Chatbot AI phương án gọn: API gọi Gemini/OpenAI + Function
+      Calling truy vấn DB sách + Prompt quy định + Widget chat Frontend).
+    - Hoàn thiện Responsive UI, xử lý các luồng edge-case.
+    - QA chạy Test tích hợp API (Postman) & Test chức năng M1, M2, M3.
+
+  [Sprint 7 | 29/12/2026 - 04/01/2027] - GĐ 5: Testing chuyên sâu (20 tasks)
+    - Manual Testing toàn hệ thống (M1-M5), Test kịch bản Chatbot AI (hỏi đúng,
+      hỏi sai ngữ cảnh, kiểm tra chống bịa thông tin sách).
+    - Auto Test API toàn bộ collection bằng Postman (Newman/Runner).
+    - Log bug lên Jira -> TV1/TV2 fix bug -> QA Regression Test & chốt Test Report.
+
+  [Sprint 8 | 05/01 - 14/01/2027] - GĐ 6: Deploy & Đánh giá cuối kỳ (12 tasks)
+    - Đóng gói môi trường local (Laragon/Docker) & Deploy bản Demo lên Hosting/
+      Cloud + Domain; Backup DB; UAT nghiệm thu toàn nhóm.
+    - Cập nhật EVM cuối kỳ (PV, EV, AC, CV, SV, CPI, SPI, biểu đồ S-Curve),
+      so sánh kế hoạch vs thực tế (Chương 4).
+    - Quay Video Demo sản phẩm, hoàn thiện Báo cáo Word/PDF (20-50 trang) &
+      Slide PowerPoint, tổng hợp thư mục nộp OneDrive cho giảng viên.
+
+7. PHÂN CÔNG CÔNG VIỆC CHI TIẾT TỪNG NGƯỜI ỨNG VỚI CHỨC NĂNG
+--------------------------------------------------------------------------------
+A. TV2 - NGUYỄN ANH PHƯƠNG (Nhóm trưởng | Backend Developer / Tech Lead)
+   1. Hạ tầng & Git:
+      - Khởi tạo Repo GitHub, phân nhánh main / production / dev, duyệt PR.
+      - Thiết kế CSDL quan hệ (ERD, Script SQL tạo bảng & ràng buộc).
+   2. Chức năng M1 (Auth API):
+      - API Đăng ký, Đăng nhập (JWT), Đăng xuất, Lấy thông tin user, Đổi mật khẩu.
+      - Middleware kiểm tra phân quyền (Reader / Librarian / Admin).
+   3. Chức năng M2 (OPAC API):
+      - API tìm kiếm nhanh, tìm kiếm nâng cao (filter danh mục, năm XB, còn sách).
+      - API xem chi tiết đầu sách, danh sách bản sao & vị trí kệ.
+   4. Chức năng M3 (Đặt mượn API):
+      - API tạo phiếu đặt mượn (kiểm tra tồn kho & số sách tối đa được mượn).
+      - API xem lịch sử mượn, hủy phiếu chờ duyệt, gia hạn thời gian mượn.
+   5. Chức năng M4 (Chatbot AI API - Phương án gọn):
+      - Tích hợp LLM API (Gemini/OpenAI) qua Backend (giấu API key an toàn).
+      - Viết hàm Function Calling / truy vấn DB sách theo từ khóa từ câu hỏi user.
+      - Nạp System Prompt quy định thư viện (từ TV4) và API lưu lịch sử chat.
+   6. Chức năng M5 & M6 (Admin API & Deploy):
+      - API CRUD danh mục & sách; API duyệt/từ chối/giao/trả sách; API Dashboard.
+      - Thiết lập môi trường chạy (Laragon/Docker), Deploy Backend + DB lên Hosting.
+   7. Hồ sơ QLDA:
+      - Hỗ trợ Chương 1 (giới thiệu kiến trúc), kiểm tra tính thống nhất hồ sơ
+        trước khi nộp OneDrive, đảm bảo GV có quyền truy cập toàn bộ công cụ.
+
+B. TV1 - PHẠM NGUYỄN TRƯỜNG THIỆN (Frontend Developer)
+   1. UI/UX & Prototype (Figma):
+      - Nhận Wireframe từ TV4 -> chuẩn hóa Style Guide (Logo, màu sắc, typography),
+        thiết kế giao diện hoàn chỉnh & nối Prototype tương tác trên Figma.
+   2. Chức năng M1 (Auth UI):
+      - Giao diện Đăng nhập, Đăng ký, Hồ sơ bạn đọc, Đổi mật khẩu, bảo vệ route.
+   3. Chức năng M2 (OPAC UI):
+      - Trang chủ thư viện (thanh tìm kiếm nổi bật, sách nổi bật/mới nhập).
+      - Trang kết quả tra cứu OPAC (bộ lọc sidebar, phân trang, tag Còn/Hết).
+      - Trang chi tiết sách (ảnh bìa, thông số, vị trí kệ, nút "Đặt mượn").
+   4. Chức năng M3 (Đặt mượn UI):
+      - Ngăn kéo/Trang giỏ sách đặt mượn, form chọn ngày hẹn lấy sách.
+      - Trang "Sách của tôi" (theo dõi trạng thái phiếu, nút Hủy & Gia hạn).
+   5. Chức năng M4 (Chatbot AI Widget):
+      - Nút mở Chatbot nổi ở góc màn hình + cửa sổ chat (gợi ý câu hỏi mẫu,
+        hiển thị thẻ sách trả về từ AI có thể bấm chuyển sang trang chi tiết).
+   6. Chức năng M5 & M6 (Admin UI & Deploy FE):
+      - Trang quản trị Thủ thư (Quản lý sách, Duyệt mượn/trả, Dashboard biểu đồ).
+      - Tối ưu giao diện Responsive (Desktop/Mobile), Deploy Frontend bản Demo.
+   7. Hồ sơ QLDA:
+      - Xuất ảnh chụp màn hình Figma & giao diện web thật, hỗ trợ quay Video Demo.
+
+C. TV4 - TRƯƠNG MINH TRÍ (Business Analyst / BA)
+   1. Khảo sát & Đặc tả (SRS):
+      - Khảo sát quy trình thư viện trường, phát biểu bài toán (Problem Statement).
+      - Viết tài liệu SRS đầy đủ cho M1-M5 (Yêu cầu chức năng, Phi chức năng,
+        Quy tắc nghiệp vụ: hạn mức mượn tối đa, thời hạn giữ chỗ, quy định phạt).
+   2. Mô hình hóa hệ thống (UML):
+      - Vẽ Use Case Diagram (Tổng quát + Chi tiết cho OPAC, Đặt mượn, Chatbot,
+        Thủ thư), Activity Diagram, Sequence Diagram, Class Diagram.
+   3. Thiết kế ban đầu & Dữ liệu (Figma Wireframe + Seed Data + AI Knowledge):
+      - Vẽ Wireframe thô trên Figma cho các màn hình chính (bàn giao TV1 lên UI).
+      - Tạo bộ dữ liệu sách mẫu (~50 đầu sách, 10 danh mục, nhiều bản sao) để
+        import vào DB.
+      - Soạn bộ Quy định thư viện & câu hỏi thường gặp (FAQ) + 20 kịch bản mẫu
+        để TV2 nạp vào System Prompt cho Chatbot AI.
+   4. Hồ sơ QLDA:
+      - Chủ trì viết Chương 2 (Problem Statement, Project Charter phần nghiệp vụ,
+        Project Scope Statement, WBS Dictionary) và phần Tài liệu Phân tích/SRS/UML.
+
+D. TV3 - HUỲNH HỒNG TÀI (QA/QC - Tester)
+   1. Kế hoạch & Manual Testing (20-30 test cases):
+      - Lập Test Plan cho toàn dự án.
+      - Thiết kế Manual Test Case chi tiết cho từng chức năng:
+        + M1: Đăng ký trùng email, sai mật khẩu, truy cập trái phép trang Admin.
+        + M2: Tìm từ khóa tiếng Việt có dấu/không dấu, lọc kết hợp nhiều điều kiện.
+        + M3: Đặt mượn vượt quá số lượng cho phép, đặt sách đã hết, gia hạn hợp lệ.
+        + M4: Chatbot hỏi quy định, hỏi sách có thật trong DB, hỏi sách không tồn tại.
+        + M5: Thủ thư duyệt/trả sách làm cập nhật đúng số bản còn trong kho.
+   2. Auto Testing API (Postman):
+      - Xây dựng Postman Collection cho tất cả API của M1, M2, M3, M4, M5.
+      - Viết Postman Test Scripts tự động kiểm tra Status Code (200/201/400/401),
+        cấu trúc JSON, luồng chạy liên hoàn (Login -> Tìm sách -> Đặt mượn -> Duyệt).
+      - Chạy Postman Collection Runner / Newman xuất kết quả tự động.
+   3. Quản lý lỗi & Báo cáo:
+      - Log bug trên Jira (mô tả bước tái hiện, ảnh/video), kiểm tra lại sau khi
+        TV1/TV2 sửa lỗi (Regression Test).
+   4. Hồ sơ QLDA:
+      - Tổng hợp Test Report (tỷ lệ Pass/Fail, ảnh chụp Postman Auto Test), cung
+        cấp minh chứng giai đoạn Testing cho Báo cáo & Slide.
+
+E. TV5 - NGUYỄN HỒNG LĨNH NHÂN (Project Manager / PM)
+   1. Quản lý Jira & Quy trình:
+      - Thiết lập Project trên Jira, tạo 08 Sprint (17/11/2026 - 14/01/2027),
+        phân bổ toàn bộ 134 tasks theo đúng 6 giai đoạn và theo dõi tiến độ.
+      - Ghi nhận biên bản họp nhóm / bằng chứng trao đổi Zalo đưa vào báo cáo.
+   2. Quản lý Phạm vi & Thời gian (Chương 2 & 3):
+      - Xây dựng WBS đầy đủ trên Microsoft Project / Excel.
+      - Xây dựng Ma trận RACI.
+      - Lập bảng công việc, thời lượng, mối quan hệ phụ thuộc; vẽ Sơ đồ mạng PERT
+        (AOA/AON), tính toán bảng Forward Pass & Backward Pass, xác định Đường
+        găng (Critical Path) và Đường đi ngắn nhất (Shortest Path).
+      - Xuất Biểu đồ Gantt & Schedule Baseline.
+   3. Quản lý Chi phí & Đánh giá EVM (Chương 4):
+      - Lập bảng dự toán ngân sách, phân bổ nhân lực (Resource Management) và
+        xác lập Cost Baseline.
+      - Tính các chỉ số EVM (PV, EV, AC, CV, SV, CPI, SPI) và vẽ Biểu đồ S-Curve
+        tại mốc Reporting Day 10/12/2026 và mốc kết thúc 14/01/2027.
+   4. Kiểm thử chấp nhận & Tổng hợp hồ sơ:
+      - Phối hợp TV3, TV4 thực hiện UAT trên bản Demo trước khi nộp.
+      - Biên tập Báo cáo Word/PDF (20-50 trang) đủ 4 chương, thiết kế Slide
+        PowerPoint thuyết trình, đối chiếu khớp số liệu giữa Báo cáo - Slide -
+        WBS - Jira - EVM.
+
+8. MA TRẬN RACI TÓM TẮT (R: Thực hiện | A: Phê duyệt | C: Tham vấn | I: Thông báo)
+--------------------------------------------------------------------------------
+Công việc / Sản phẩm                    | TV2(TL) | TV1(FE) | TV3(QA) | TV4(BA) | TV5(PM)
+----------------------------------------+---------+---------+---------+---------+--------
+Hồ sơ QLDA (WBS, PERT, Gantt, EVM, BC)  |   A/C   |    I    |    C    |    C    |   R
+SRS, UML, Wireframe, Data/Prompt AI     |    C    |    C    |    C    |   R/A   |   I
+Thiết kế UI/UX & Prototype (Figma)      |    C    |   R/A   |    I    |    C    |   I
+Database & Backend API (M1,M2,M3,M5)    |   R/A   |    C    |    I    |    C    |   I
+Chatbot AI phương án gọn (M4)           |   R/A   |    R    |    C    |    C    |   I
+Frontend Web App (M1-M5)                |    A    |    R    |    C    |    C    |   I
+Testing (Manual + Postman Auto Test)    |    C    |    C    |   R/A   |    C    |   I
+Deploy Demo (Laragon/Hosting) & Video   |   R/A   |    R    |    C    |    I    |   R
+
+9. CHECKLIST CÁC SẢN PHẨM CẦN NỘP & MINH CHỨNG
+--------------------------------------------------------------------------------
+[ ] 1. Báo cáo Word + PDF (20-50 trang, đủ 4 chương + phụ lục SRS/UML/UI/DB).
+[ ] 2. File Microsoft Project / Excel (WBS 6 GĐ, Gantt, PERT, Forward/Backward,
+       Đường găng, Đường ngắn nhất, Bảng chi phí, EVM & biểu đồ S-Curve).
+[ ] 3. Slide PowerPoint thuyết trình (khớp số liệu với Báo cáo & WBS).
+[ ] 4. Link Jira (đủ 08 Sprint, không nén, đã add nhtrung0911@gmail.com).
+[ ] 5. Link GitHub (có nhánh main, production, dev, nhánh thành viên; lịch sử
+       commit thực tế của thành viên; đã add nhtrung0911@gmail.com).
+[ ] 6. Link Figma (Wireframe + UI + Prototype; đã add nhtrung0911@gmail.com).
+[ ] 7. Minh chứng Communication (ảnh chụp nhóm Zalo, biên bản họp Sprint).
+[ ] 8. Minh chứng Testing (File Manual Test Case + Postman Collection & Report).
+[ ] 9. Mã nguồn + Link/Môi trường chạy Demo + Video Demo sản phẩm hoàn chỉnh.
+[ ] 10. Thư mục OneDrive sắp xếp theo 04 Chương gửi thầy theo link hướng dẫn.
+================================================================================
+
