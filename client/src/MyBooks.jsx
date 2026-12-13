@@ -10,6 +10,7 @@ export const STATUS = {
   returned: 'Đã trả',
   cancelled: 'Đã hủy',
   rejected: 'Bị từ chối',
+  expired: 'Hết hạn',
 };
 export const date = (value) => new Date(value).toLocaleDateString('vi-VN');
 
