@@ -4,8 +4,8 @@ const env = require('../config/env');
 
 // Nguồn duy nhất cho quy định và FAQ: hai file tài liệu ở thư mục gốc
 const readDoc = (name) => fs.readFileSync(path.join(__dirname, '../../..', name), 'utf8').replace(/\r\n/g, '\n');
-const LIBRARY_RULES = readDoc('01_Library_Policy_OPAC_AI_cap_nhat.md');
-const FAQS = [...readDoc('02_Library_FAQ_OPAC_AI_cap_nhat.txt').matchAll(/^(FAQ\d+)\nHỏi: (.+)\nĐáp: (.+)$/gm)]
+const LIBRARY_RULES = readDoc('01_Library_Policy_OPAC_AI.md');
+const FAQS = [...readDoc('02_Library_FAQ_OPAC_AI.txt').matchAll(/^(FAQ\d+)\nHỏi: (.+)\nĐáp: (.+)$/gm)]
   // FAQ23, 24, 31 cần dữ liệu thật nên để phần tra cứu database trả lời
   .filter(([, id]) => !['FAQ23', 'FAQ24', 'FAQ31'].includes(id))
   .map(([, , question, answer]) => ({ question, answer }));
