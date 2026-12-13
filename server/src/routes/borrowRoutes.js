@@ -2,6 +2,7 @@ const express = require('express');
 const env = require('../config/env');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const { asyncHandler } = require('../utils/asyncHandler');
+const { today } = require('../utils/date');
 
 const router = express.Router();
 
@@ -34,6 +35,10 @@ router.post(
     const { pickup_date, book_ids, note } = req.body || {};
     if (!pickup_date || !Array.isArray(book_ids) || book_ids.length === 0) {
       return res.status(400).json({ error: 'Vui lòng chọn ngày hẹn nhận sách và ít nhất 1 đầu sách.' });
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(pickup_date) || Number.isNaN(Date.parse(pickup_date)) || pickup_date < today()) {
+      return res.status(400).json({ error: 'Ngày hẹn nhận sách phải từ hôm nay trở đi.' });
     }
 
     const uniqueBookIds = [...new Set(book_ids.map(Number).filter((n) => Number.isInteger(n) && n > 0))];
@@ -140,6 +145,10 @@ router.put(
     }
     if (existing.renew_count >= 1) {
       return res.status(400).json({ error: 'Mỗi phiếu chỉ được gia hạn tối đa 1 lần.' });
+    }
+
+    if (String(existing.due_date).slice(0, 10) < today()) {
+      return res.status(400).json({ error: 'Phiếu đã quá hạn nên không gia hạn được. Vui lòng liên hệ thủ thư.' });
     }
 
     const newDueDate = addDays(String(existing.due_date).slice(0, 10), 7);
@@ -262,8 +271,7 @@ router.put(
         throw err;
       }
 
-      const today = new Date().toISOString().slice(0, 10);
-      const calculatedDueDate = addDays(today, env.borrowDays);
+      const calculatedDueDate = addDays(today(), env.borrowDays);
       await tx.execute("UPDATE borrow_requests SET status = 'borrowed', due_date = ? WHERE id = ?", [
         calculatedDueDate,
         borrowId,
@@ -302,7 +310,7 @@ router.put(
         throw err;
       }
 
-      const today = new Date().toISOString().slice(0, 10);
+      const returnDate = today();
       const items = await tx.queryAll('SELECT book_id, book_copy_id FROM borrow_items WHERE borrow_request_id = ?', [
         borrowId,
       ]);
@@ -315,7 +323,7 @@ router.put(
       }
 
       await tx.execute("UPDATE borrow_requests SET status = 'returned', return_date = ? WHERE id = ?", [
-        today,
+        returnDate,
         borrowId,
       ]);
     });

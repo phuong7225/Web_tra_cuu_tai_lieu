@@ -29,7 +29,9 @@ Base URL mặc định: `http://localhost:5000/api`
 - `GET /api/chatbot/history?session_id=...`
 
 ## 5. M5 – Quản trị Thủ thư/Admin (`/api/books`, `/api/admin/...`) *(Role: `librarian` hoặc `admin`)*
-- `POST /api/books`, `PUT /api/books/:id`, `DELETE /api/books/:id`
+- `POST /api/books`, `PUT /api/books/:id` (nhận thêm `total_copies` để đổi số bản), `DELETE /api/books/:id`
+- `POST /api/categories`, `PUT /api/categories/:id` — `{ code, name, description }`
+- `DELETE /api/categories/:id` (từ chối nếu danh mục còn sách)
 - `GET /api/admin/borrows?status=pending`
 - `PUT /api/admin/borrows/:id/approve`
 - `PUT /api/admin/borrows/:id/reject`

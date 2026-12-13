@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#14213d"/>
+  <!-- curious creature with eyes on stalks of different height -->
+  <path d="M22 40V18M43 40V26" stroke="#ffb000" stroke-width="7"/>
+  <path d="M8 57V50C8 40 18 35 32 35S56 40 56 50V57Z" fill="#ffb000"/>
+  <g fill="#fff">
+    <circle cx="22" cy="17" r="10"/>
+    <circle cx="43" cy="25" r="9"/>
+  </g>
+  <g fill="#14213d">
+    <circle cx="24" cy="17" r="4.5"/>
+    <circle cx="44" cy="25" r="4"/>
+  </g>
+  <path d="M26 47Q32 52 39 46" fill="none" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+</svg>

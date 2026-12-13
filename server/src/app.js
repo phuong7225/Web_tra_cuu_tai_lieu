@@ -4,6 +4,7 @@ const authRoutes = require('./routes/authRoutes');
 const bookRoutes = require('./routes/bookRoutes');
 const borrowRoutes = require('./routes/borrowRoutes');
 const chatbotRoutes = require('./routes/chatbotRoutes');
+const { expireHolds } = require('./services/expireHolds');
 
 function createApp(db) {
   const app = express();
@@ -17,6 +18,8 @@ function createApp(db) {
   });
 
   app.use('/api/auth', authRoutes);
+  // shortcut: quét hết hạn ngay trước mỗi request thay vì cron; chuyển sang job định kỳ khi dữ liệu lớn
+  app.use('/api', (_req, _res, next) => expireHolds(db).then(() => next(), next));
   app.use('/api', bookRoutes);
   app.use('/api', borrowRoutes);
   app.use('/api/chatbot', chatbotRoutes);

@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS borrow_requests (
   pickup_date DATE NOT NULL,
   due_date DATE NULL,
   return_date DATE NULL,
-  status ENUM('pending', 'approved', 'borrowed', 'returned', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
+  status ENUM('pending', 'approved', 'borrowed', 'returned', 'rejected', 'cancelled', 'expired') NOT NULL DEFAULT 'pending',
   renew_count INT NOT NULL DEFAULT 0,
   note VARCHAR(255) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
