@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f4f6fb"/>
+  <!-- one book spine -->
+  <rect x="14" y="4" width="36" height="56" rx="5" fill="#14213d"/>
+  <!-- call-number label: class line, decimal point, author line -->
+  <rect x="10" y="20" width="44" height="30" rx="3" fill="#ffb000"/>
+  <g fill="#14213d">
+    <rect x="17" y="26" width="30" height="7" rx="1"/>
+    <rect x="17" y="37" width="7" height="7" rx="1"/>
+    <rect x="28" y="37" width="14" height="7" rx="1"/>
+  </g>
+</svg>

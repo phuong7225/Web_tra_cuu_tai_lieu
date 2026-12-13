@@ -5,3 +5,4 @@ server/data/*.sqlite-journal
 .DS_Store
 Thumbs.db
 
+client/dist/

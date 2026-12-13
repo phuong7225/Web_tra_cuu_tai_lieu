@@ -23,6 +23,70 @@ router.get(
   })
 );
 
+// kiểm tra dữ liệu danh mục; độ dài khớp với cột trong MySQL
+async function readCategory(req, res, id = 0) {
+  const code = String(req.body?.code || '').trim();
+  const name = String(req.body?.name || '').trim();
+  const description = String(req.body?.description || '').trim() || null;
+  if (!code || !name || code.length > 20 || name.length > 120) {
+    res.status(400).json({ error: 'Cần mã (tối đa 20 ký tự) và tên danh mục (tối đa 120 ký tự).' });
+    return null;
+  }
+  const db = req.app.locals.db;
+  if (await db.queryOne('SELECT id FROM categories WHERE code = ? AND id <> ?', [code, id])) {
+    res.status(409).json({ error: 'Mã danh mục đã tồn tại.' });
+    return null;
+  }
+  return [code, name, description];
+}
+
+router.post(
+  '/categories',
+  requireAuth,
+  requireRole('librarian', 'admin'),
+  asyncHandler(async (req, res) => {
+    const values = await readCategory(req, res);
+    if (!values) return;
+    const result = await req.app.locals.db.execute('INSERT INTO categories (code, name, description) VALUES (?, ?, ?)', values);
+    return res.status(201).json({ message: 'Thêm danh mục thành công.', data: { id: result.insertId } });
+  })
+);
+
+router.put(
+  '/categories/:id',
+  requireAuth,
+  requireRole('librarian', 'admin'),
+  asyncHandler(async (req, res) => {
+    const db = req.app.locals.db;
+    const id = Number(req.params.id);
+    if (!(await db.queryOne('SELECT id FROM categories WHERE id = ?', [id]))) {
+      return res.status(404).json({ error: 'Không tìm thấy danh mục.' });
+    }
+    const values = await readCategory(req, res, id);
+    if (!values) return;
+    await db.execute('UPDATE categories SET code = ?, name = ?, description = ? WHERE id = ?', [...values, id]);
+    return res.json({ message: 'Cập nhật danh mục thành công.' });
+  })
+);
+
+router.delete(
+  '/categories/:id',
+  requireAuth,
+  requireRole('librarian', 'admin'),
+  asyncHandler(async (req, res) => {
+    const db = req.app.locals.db;
+    const id = Number(req.params.id);
+    if (await db.queryOne('SELECT id FROM books WHERE category_id = ? LIMIT 1', [id])) {
+      return res.status(409).json({ error: 'Không thể xóa danh mục đang có sách.' });
+    }
+    const result = await db.execute('DELETE FROM categories WHERE id = ?', [id]);
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Không tìm thấy danh mục.' });
+    }
+    return res.json({ message: 'Đã xóa danh mục.' });
+  })
+);
+
 router.get(
   '/books',
   asyncHandler(async (req, res) => {
@@ -162,6 +226,41 @@ router.post(
   })
 );
 
+// đổi số bản: thêm bản mới, hoặc loại bản đang rảnh (đánh dấu 'damaged' để giữ lịch sử mượn)
+async function setCopies(tx, bookId, newTotal) {
+  const { total_copies: total } = await tx.queryOne('SELECT total_copies FROM books WHERE id = ?', [bookId]);
+  const delta = newTotal - total;
+  if (delta === 0) return;
+
+  if (delta > 0) {
+    // bản sao không bao giờ bị xóa lẻ nên số thứ tự tiếp theo không trùng mã vạch
+    const { count } = await tx.queryOne('SELECT COUNT(*) AS count FROM book_copies WHERE book_id = ?', [bookId]);
+    for (let i = 1; i <= delta; i += 1) {
+      const barcode = `LIB-${String(bookId).padStart(3, '0')}-${String(Number(count) + i).padStart(2, '0')}`;
+      await tx.execute('INSERT INTO book_copies (book_id, barcode, status) VALUES (?, ?, ?)', [bookId, barcode, 'available']);
+    }
+  } else {
+    const free = await tx.queryAll(
+      "SELECT id FROM book_copies WHERE book_id = ? AND status = 'available' ORDER BY id DESC",
+      [bookId]
+    );
+    if (free.length < -delta) {
+      const err = new Error(`Chỉ giảm được tối đa ${free.length} bản, số còn lại đang được giữ hoặc đang mượn.`);
+      err.statusCode = 409;
+      throw err;
+    }
+    for (const copy of free.slice(0, -delta)) {
+      await tx.execute("UPDATE book_copies SET status = 'damaged' WHERE id = ?", [copy.id]);
+    }
+  }
+
+  await tx.execute('UPDATE books SET total_copies = ?, available_copies = available_copies + ? WHERE id = ?', [
+    newTotal,
+    delta,
+    bookId,
+  ]);
+}
+
 router.put(
   '/books/:id',
   requireAuth,
@@ -174,8 +273,15 @@ router.put(
       return res.status(404).json({ error: 'Không tìm thấy tài liệu.' });
     }
 
-    const { title, author, publisher, publish_year, category_id, shelf_location, description, cover_url } = req.body || {};
-    await db.execute(
+    const { title, author, publisher, publish_year, category_id, shelf_location, description, cover_url, total_copies } =
+      req.body || {};
+    const newTotal = total_copies === undefined ? null : Number(total_copies);
+    if (newTotal !== null && (!Number.isInteger(newTotal) || newTotal < 1 || newTotal > 1000)) {
+      return res.status(400).json({ error: 'Số bản phải là số nguyên từ 1 đến 1000.' });
+    }
+
+    await db.transaction(async (tx) => {
+    await tx.execute(
       `UPDATE books
        SET title = ?, author = ?, publisher = ?, publish_year = ?, category_id = ?, shelf_location = ?, description = ?, cover_url = ?
        WHERE id = ?`,
@@ -191,6 +297,8 @@ router.put(
         bookId,
       ]
     );
+      if (newTotal !== null) await setCopies(tx, bookId, newTotal);
+    });
 
     const updated = await db.queryOne('SELECT * FROM books WHERE id = ?', [bookId]);
     return res.json({ message: 'Cập nhật tài liệu thành công.', data: updated });

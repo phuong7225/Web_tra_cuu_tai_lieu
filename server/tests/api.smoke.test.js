@@ -134,6 +134,36 @@ describe('OPAC Library & Chatbot Backend API', () => {
     assert.equal(afterReturn.json.data.available_copies, initialAvailable);
   });
 
+  it('M5: manages categories and changes copy count', async () => {
+    const auth = { token: librarianToken };
+    const body = { code: 'TEST', name: 'Danh mục test' };
+    assert.equal((await request('/api/categories', { method: 'POST', token: readerToken, body })).status, 403);
+    const created = await request('/api/categories', { method: 'POST', body, ...auth });
+    assert.equal(created.status, 201);
+    assert.equal((await request('/api/categories', { method: 'POST', body, ...auth })).status, 409);
+    const path = `/api/categories/${created.json.data.id}`;
+    assert.equal((await request(path, { method: 'PUT', body: { ...body, name: 'Đổi tên' }, ...auth })).status, 200);
+    assert.equal((await request(path, { method: 'DELETE', ...auth })).status, 200);
+    assert.equal((await request('/api/categories/1', { method: 'DELETE', ...auth })).status, 409);
+
+    const { total_copies: total } = (await request('/api/books/2')).json.data;
+    const up = await request('/api/books/2', { method: 'PUT', body: { total_copies: total + 2 }, ...auth });
+    assert.equal(up.json.data.total_copies, total + 2);
+    assert.equal(up.json.data.available_copies, total + 2);
+    const down = await request('/api/books/2', { method: 'PUT', body: { total_copies: 1 }, ...auth });
+    assert.equal(down.json.data.available_copies, 1);
+    assert.equal((await request('/api/books/2', { method: 'PUT', body: { total_copies: 0 }, ...auth })).status, 400);
+
+    // đang có 1 bản được giữ thì không giảm xuống dưới số đó
+    await request('/api/books/2', { method: 'PUT', body: { total_copies: 2 }, ...auth });
+    for (let i = 0; i < 2; i += 1) {
+      const slip = await request('/api/borrows', { method: 'POST', token: readerToken, body: { pickup_date: '2026-12-16', book_ids: [2] } });
+      await request(`/api/admin/borrows/${slip.json.data.id}/approve`, { method: 'PUT', ...auth });
+    }
+    assert.equal((await request('/api/books/2', { method: 'PUT', body: { total_copies: 1 }, ...auth })).status, 409);
+    assert.equal((await request('/api/books/2')).json.data.total_copies, 2);
+  });
+
   it('M4: answers rules, searches real books, and persists chat history', async () => {
     const sessionId = 'test-session-01';
     const rulesRes = await request('/api/chatbot/ask', {

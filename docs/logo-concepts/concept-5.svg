@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1d4ed8"/>
+  <!-- pebble creature with a lopsided two-block tuft -->
+  <path d="M10 46C10 29 19 19 33 19S55 30 55 45C55 54 46 57 32 57S10 55 10 46Z" fill="#fff"/>
+  <path d="M30 20V9Q30 6 33 6H45V14H38V20Z" fill="#ffb000"/>
+  <g fill="#14213d">
+    <circle cx="25" cy="36" r="5"/>
+    <circle cx="43" cy="36" r="5"/>
+  </g>
+  <path d="M28 46Q34 52 40 46" fill="none" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+</svg>

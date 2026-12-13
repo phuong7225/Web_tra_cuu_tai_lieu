@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#14213d"/>
+  <!-- O P / A C stacked as a 2x2 tile -->
+  <g fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+    <circle cx="19" cy="20" r="8.5"/>
+    <path d="M39 31V11.5H46A6.5 6.5 0 0 1 46 24.5H39"/>
+    <path d="M10 56L19 36L28 56M14 50H24"/>
+  </g>
+  <path d="M52 40A9 9 0 1 0 52 52" fill="none" stroke="#ffb000" stroke-width="6"/>
+</svg>
