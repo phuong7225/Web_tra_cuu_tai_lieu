@@ -1,0 +1,11 @@
+﻿id,code,name,description
+1,CNTT,Công nghệ thông tin,"Tài liệu về lập trình, cơ sở dữ liệu, mạng máy tính và công nghệ thông tin."
+2,KT,Kinh tế,"Tài liệu về kinh tế học, kế toán, tài chính và marketing."
+3,NN,Ngoại ngữ,"Tài liệu học tập ngoại ngữ tiếng Anh, tiếng Nhật và tiếng Trung."
+4,KTH,Kỹ thuật,"Tài liệu về điện tử, cơ học, vẽ kỹ thuật và điều khiển tự động."
+5,TOAN,Toán học,"Tài liệu về giải tích, đại số, xác suất thống kê và toán rời rạc."
+6,KHTN,Khoa học tự nhiên,"Tài liệu khoa học cơ bản về vật lý, hóa học, sinh học và môi trường."
+7,LUAT,Luật,"Tài liệu pháp luật đại cương, dân sự, lao động, thương mại và CNTT."
+8,QT,Quản trị,"Tài liệu về quản trị học, nhân lực, chất lượng, dự án và khởi nghiệp."
+9,KNM,Kỹ năng mềm,"Tài liệu phát triển kỹ năng giao tiếp, thuyết trình, tư duy và làm việc nhóm."
+10,VHXH,Văn hóa và xã hội,"Tài liệu về văn hóa, xã hội học, tâm lý học, lịch sử và nghiên cứu khoa học."

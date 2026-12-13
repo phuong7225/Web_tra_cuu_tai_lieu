@@ -1,0 +1,51 @@
+﻿id,isbn,title,author,publisher,publish_year,category_id,shelf_location,description,cover_url,total_copies,available_copies
+1,DEMO-00001,Nhập môn lập trình,Tác giả mẫu 01,Nhà xuất bản mẫu,2021,1,Tầng 1 – Kệ 01 – Ngăn 1,"Tài liệu mẫu về nhập môn lập trình, phục vụ tra cứu và học tập.",,3,3
+2,DEMO-00002,Cấu trúc dữ liệu và giải thuật,Tác giả mẫu 02,Nhà xuất bản mẫu,2022,1,Tầng 1 – Kệ 01 – Ngăn 2,"Tài liệu mẫu về cấu trúc dữ liệu và giải thuật, phục vụ tra cứu và học tập.",,3,3
+3,DEMO-00003,Cơ sở dữ liệu SQL,Tác giả mẫu 03,Nhà xuất bản mẫu,2023,1,Tầng 1 – Kệ 01 – Ngăn 3,"Tài liệu mẫu về cơ sở dữ liệu sql, phục vụ tra cứu và học tập.",,3,3
+4,DEMO-00004,Lập trình C#,Tác giả mẫu 04,Nhà xuất bản mẫu,2024,1,Tầng 1 – Kệ 01 – Ngăn 4,"Tài liệu mẫu về lập trình c#, phục vụ tra cứu và học tập.",,3,3
+5,DEMO-00005,Mạng máy tính,Tác giả mẫu 05,Nhà xuất bản mẫu,2025,1,Tầng 1 – Kệ 01 – Ngăn 5,"Tài liệu mẫu về mạng máy tính, phục vụ tra cứu và học tập.",,3,2
+6,DEMO-00006,Kinh tế vi mô,Tác giả mẫu 06,Nhà xuất bản mẫu,2026,2,Tầng 1 – Kệ 02 – Ngăn 1,"Tài liệu mẫu về kinh tế vi mô, phục vụ tra cứu và học tập.",,3,3
+7,DEMO-00007,Kinh tế vĩ mô,Tác giả mẫu 07,Nhà xuất bản mẫu,2020,2,Tầng 1 – Kệ 02 – Ngăn 2,"Tài liệu mẫu về kinh tế vĩ mô, phục vụ tra cứu và học tập.",,3,3
+8,DEMO-00008,Nguyên lý kế toán,Tác giả mẫu 08,Nhà xuất bản mẫu,2021,2,Tầng 1 – Kệ 02 – Ngăn 3,"Tài liệu mẫu về nguyên lý kế toán, phục vụ tra cứu và học tập.",,3,3
+9,DEMO-00009,Quản trị tài chính,Tác giả mẫu 09,Nhà xuất bản mẫu,2022,2,Tầng 1 – Kệ 02 – Ngăn 4,"Tài liệu mẫu về quản trị tài chính, phục vụ tra cứu và học tập.",,3,3
+10,DEMO-00010,Marketing căn bản,Tác giả mẫu 10,Nhà xuất bản mẫu,2023,2,Tầng 1 – Kệ 02 – Ngăn 5,"Tài liệu mẫu về marketing căn bản, phục vụ tra cứu và học tập.",,3,2
+11,DEMO-00011,Tiếng Anh giao tiếp,Tác giả mẫu 11,Nhà xuất bản mẫu,2024,3,Tầng 1 – Kệ 03 – Ngăn 1,"Tài liệu mẫu về tiếng anh giao tiếp, phục vụ tra cứu và học tập.",,3,3
+12,DEMO-00012,Ngữ pháp tiếng Anh,Tác giả mẫu 12,Nhà xuất bản mẫu,2025,3,Tầng 1 – Kệ 03 – Ngăn 2,"Tài liệu mẫu về ngữ pháp tiếng anh, phục vụ tra cứu và học tập.",,3,3
+13,DEMO-00013,Tiếng Anh công nghệ thông tin,Tác giả mẫu 13,Nhà xuất bản mẫu,2026,3,Tầng 1 – Kệ 03 – Ngăn 3,"Tài liệu mẫu về tiếng anh công nghệ thông tin, phục vụ tra cứu và học tập.",,3,3
+14,DEMO-00014,Tiếng Nhật sơ cấp,Tác giả mẫu 14,Nhà xuất bản mẫu,2020,3,Tầng 1 – Kệ 03 – Ngăn 4,"Tài liệu mẫu về tiếng nhật sơ cấp, phục vụ tra cứu và học tập.",,3,3
+15,DEMO-00015,Tiếng Trung cơ bản,Tác giả mẫu 15,Nhà xuất bản mẫu,2021,3,Tầng 1 – Kệ 03 – Ngăn 5,"Tài liệu mẫu về tiếng trung cơ bản, phục vụ tra cứu và học tập.",,3,2
+16,DEMO-00016,Điện tử cơ bản,Tác giả mẫu 16,Nhà xuất bản mẫu,2022,4,Tầng 1 – Kệ 04 – Ngăn 1,"Tài liệu mẫu về điện tử cơ bản, phục vụ tra cứu và học tập.",,3,3
+17,DEMO-00017,Vẽ kỹ thuật,Tác giả mẫu 17,Nhà xuất bản mẫu,2023,4,Tầng 1 – Kệ 04 – Ngăn 2,"Tài liệu mẫu về vẽ kỹ thuật, phục vụ tra cứu và học tập.",,3,3
+18,DEMO-00018,Cơ học kỹ thuật,Tác giả mẫu 18,Nhà xuất bản mẫu,2024,4,Tầng 1 – Kệ 04 – Ngăn 3,"Tài liệu mẫu về cơ học kỹ thuật, phục vụ tra cứu và học tập.",,3,3
+19,DEMO-00019,Điều khiển tự động,Tác giả mẫu 19,Nhà xuất bản mẫu,2025,4,Tầng 1 – Kệ 04 – Ngăn 4,"Tài liệu mẫu về điều khiển tự động, phục vụ tra cứu và học tập.",,3,3
+20,DEMO-00020,Kỹ thuật số,Tác giả mẫu 20,Nhà xuất bản mẫu,2026,4,Tầng 1 – Kệ 04 – Ngăn 5,"Tài liệu mẫu về kỹ thuật số, phục vụ tra cứu và học tập.",,3,2
+21,DEMO-00021,Giải tích một biến,Tác giả mẫu 21,Nhà xuất bản mẫu,2020,5,Tầng 1 – Kệ 05 – Ngăn 1,"Tài liệu mẫu về giải tích một biến, phục vụ tra cứu và học tập.",,3,3
+22,DEMO-00022,Đại số tuyến tính,Tác giả mẫu 22,Nhà xuất bản mẫu,2021,5,Tầng 1 – Kệ 05 – Ngăn 2,"Tài liệu mẫu về đại số tuyến tính, phục vụ tra cứu và học tập.",,3,3
+23,DEMO-00023,Xác suất thống kê,Tác giả mẫu 23,Nhà xuất bản mẫu,2022,5,Tầng 1 – Kệ 05 – Ngăn 3,"Tài liệu mẫu về xác suất thống kê, phục vụ tra cứu và học tập.",,3,3
+24,DEMO-00024,Toán rời rạc,Tác giả mẫu 24,Nhà xuất bản mẫu,2023,5,Tầng 1 – Kệ 05 – Ngăn 4,"Tài liệu mẫu về toán rời rạc, phục vụ tra cứu và học tập.",,3,3
+25,DEMO-00025,Phương pháp tính,Tác giả mẫu 25,Nhà xuất bản mẫu,2024,5,Tầng 1 – Kệ 05 – Ngăn 5,"Tài liệu mẫu về phương pháp tính, phục vụ tra cứu và học tập.",,3,2
+26,DEMO-00026,Vật lý đại cương,Tác giả mẫu 26,Nhà xuất bản mẫu,2025,6,Tầng 2 – Kệ 06 – Ngăn 1,"Tài liệu mẫu về vật lý đại cương, phục vụ tra cứu và học tập.",,3,3
+27,DEMO-00027,Hóa học đại cương,Tác giả mẫu 27,Nhà xuất bản mẫu,2026,6,Tầng 2 – Kệ 06 – Ngăn 2,"Tài liệu mẫu về hóa học đại cương, phục vụ tra cứu và học tập.",,3,3
+28,DEMO-00028,Sinh học cơ sở,Tác giả mẫu 28,Nhà xuất bản mẫu,2020,6,Tầng 2 – Kệ 06 – Ngăn 3,"Tài liệu mẫu về sinh học cơ sở, phục vụ tra cứu và học tập.",,3,3
+29,DEMO-00029,Khoa học môi trường,Tác giả mẫu 29,Nhà xuất bản mẫu,2021,6,Tầng 2 – Kệ 06 – Ngăn 4,"Tài liệu mẫu về khoa học môi trường, phục vụ tra cứu và học tập.",,3,3
+30,DEMO-00030,Thiên văn nhập môn,Tác giả mẫu 30,Nhà xuất bản mẫu,2022,6,Tầng 2 – Kệ 06 – Ngăn 5,"Tài liệu mẫu về thiên văn nhập môn, phục vụ tra cứu và học tập.",,3,2
+31,DEMO-00031,Pháp luật đại cương,Tác giả mẫu 31,Nhà xuất bản mẫu,2023,7,Tầng 2 – Kệ 07 – Ngăn 1,"Tài liệu mẫu về pháp luật đại cương, phục vụ tra cứu và học tập.",,3,3
+32,DEMO-00032,Luật dân sự nhập môn,Tác giả mẫu 32,Nhà xuất bản mẫu,2024,7,Tầng 2 – Kệ 07 – Ngăn 2,"Tài liệu mẫu về luật dân sự nhập môn, phục vụ tra cứu và học tập.",,3,3
+33,DEMO-00033,Luật lao động cơ bản,Tác giả mẫu 33,Nhà xuất bản mẫu,2025,7,Tầng 2 – Kệ 07 – Ngăn 3,"Tài liệu mẫu về luật lao động cơ bản, phục vụ tra cứu và học tập.",,3,3
+34,DEMO-00034,Luật thương mại,Tác giả mẫu 34,Nhà xuất bản mẫu,2026,7,Tầng 2 – Kệ 07 – Ngăn 4,"Tài liệu mẫu về luật thương mại, phục vụ tra cứu và học tập.",,3,3
+35,DEMO-00035,Pháp luật công nghệ thông tin,Tác giả mẫu 35,Nhà xuất bản mẫu,2020,7,Tầng 2 – Kệ 07 – Ngăn 5,"Tài liệu mẫu về pháp luật công nghệ thông tin, phục vụ tra cứu và học tập.",,3,2
+36,DEMO-00036,Quản trị học,Tác giả mẫu 36,Nhà xuất bản mẫu,2021,8,Tầng 2 – Kệ 08 – Ngăn 1,"Tài liệu mẫu về quản trị học, phục vụ tra cứu và học tập.",,3,3
+37,DEMO-00037,Quản lý dự án CNTT,Tác giả mẫu 37,Nhà xuất bản mẫu,2022,8,Tầng 2 – Kệ 08 – Ngăn 2,"Tài liệu mẫu về quản lý dự án cntt, phục vụ tra cứu và học tập.",,3,3
+38,DEMO-00038,Quản trị nhân lực,Tác giả mẫu 38,Nhà xuất bản mẫu,2023,8,Tầng 2 – Kệ 08 – Ngăn 3,"Tài liệu mẫu về quản trị nhân lực, phục vụ tra cứu và học tập.",,3,3
+39,DEMO-00039,Quản lý chất lượng,Tác giả mẫu 39,Nhà xuất bản mẫu,2024,8,Tầng 2 – Kệ 08 – Ngăn 4,"Tài liệu mẫu về quản lý chất lượng, phục vụ tra cứu và học tập.",,3,3
+40,DEMO-00040,Khởi nghiệp sáng tạo,Tác giả mẫu 40,Nhà xuất bản mẫu,2025,8,Tầng 2 – Kệ 08 – Ngăn 5,"Tài liệu mẫu về khởi nghiệp sáng tạo, phục vụ tra cứu và học tập.",,3,2
+41,DEMO-00041,Kỹ năng giao tiếp,Tác giả mẫu 41,Nhà xuất bản mẫu,2026,9,Tầng 2 – Kệ 09 – Ngăn 1,"Tài liệu mẫu về kỹ năng giao tiếp, phục vụ tra cứu và học tập.",,3,3
+42,DEMO-00042,Kỹ năng thuyết trình,Tác giả mẫu 42,Nhà xuất bản mẫu,2020,9,Tầng 2 – Kệ 09 – Ngăn 2,"Tài liệu mẫu về kỹ năng thuyết trình, phục vụ tra cứu và học tập.",,3,3
+43,DEMO-00043,Quản lý thời gian,Tác giả mẫu 43,Nhà xuất bản mẫu,2021,9,Tầng 2 – Kệ 09 – Ngăn 3,"Tài liệu mẫu về quản lý thời gian, phục vụ tra cứu và học tập.",,3,3
+44,DEMO-00044,Tư duy phản biện,Tác giả mẫu 44,Nhà xuất bản mẫu,2022,9,Tầng 2 – Kệ 09 – Ngăn 4,"Tài liệu mẫu về tư duy phản biện, phục vụ tra cứu và học tập.",,3,3
+45,DEMO-00045,Làm việc nhóm,Tác giả mẫu 45,Nhà xuất bản mẫu,2023,9,Tầng 2 – Kệ 09 – Ngăn 5,"Tài liệu mẫu về làm việc nhóm, phục vụ tra cứu và học tập.",,3,2
+46,DEMO-00046,Văn hóa Việt Nam,Tác giả mẫu 46,Nhà xuất bản mẫu,2024,10,Tầng 2 – Kệ 10 – Ngăn 1,"Tài liệu mẫu về văn hóa việt nam, phục vụ tra cứu và học tập.",,3,3
+47,DEMO-00047,Xã hội học đại cương,Tác giả mẫu 47,Nhà xuất bản mẫu,2025,10,Tầng 2 – Kệ 10 – Ngăn 2,"Tài liệu mẫu về xã hội học đại cương, phục vụ tra cứu và học tập.",,3,3
+48,DEMO-00048,Tâm lý học đại cương,Tác giả mẫu 48,Nhà xuất bản mẫu,2026,10,Tầng 2 – Kệ 10 – Ngăn 3,"Tài liệu mẫu về tâm lý học đại cương, phục vụ tra cứu và học tập.",,3,3
+49,DEMO-00049,Lịch sử văn minh,Tác giả mẫu 49,Nhà xuất bản mẫu,2020,10,Tầng 2 – Kệ 10 – Ngăn 4,"Tài liệu mẫu về lịch sử văn minh, phục vụ tra cứu và học tập.",,3,3
+50,DEMO-00050,Phương pháp nghiên cứu khoa học,Tác giả mẫu 50,Nhà xuất bản mẫu,2021,10,Tầng 2 – Kệ 10 – Ngăn 5,"Tài liệu mẫu về phương pháp nghiên cứu khoa học, phục vụ tra cứu và học tập.",,3,2
