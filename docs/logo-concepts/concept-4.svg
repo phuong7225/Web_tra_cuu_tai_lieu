@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#14213d"/>
+  <!-- letter O (OPAC) cut from a page, top corner folded -->
+  <path fill="#f4f6fb" fill-rule="evenodd" d="M15 9H39L55 25V49Q55 55 49 55H15Q9 55 9 49V15Q9 9 15 9ZM22 24V42H42V24Z"/>
+  <path d="M39 9V21Q39 25 43 25H55Z" fill="#ffb000"/>
+</svg>
