@@ -1,0 +1,187 @@
+FAQ CHATBOT AI — OPAC-AI
+
+FAQ01
+Hỏi: Tôi có thể đăng ký bằng email đã dùng không?
+Đáp: Không. Email phải duy nhất.
+Căn cứ: BR01
+
+FAQ02
+Hỏi: Hệ thống có những vai trò nào?
+Đáp: Sinh viên, thủ thư và quản trị viên.
+Căn cứ: BR02
+
+FAQ03
+Hỏi: Tài khoản bị khóa có đặt mượn được không?
+Đáp: Không. Tài khoản phải hợp lệ và không bị khóa. Liên hệ người quản lý tài khoản để được hỗ trợ.
+Căn cứ: BR03
+
+FAQ04
+Hỏi: Tôi được mượn tối đa bao nhiêu sách?
+Đáp: Theo quy định mô phỏng, tối đa 5 bản sao tính cả đang mượn và giữ chỗ.
+Căn cứ: BR04
+
+FAQ05
+Hỏi: Tôi đang mượn 3 cuốn và giữ chỗ 2 cuốn, có đặt thêm được không?
+Đáp: Không, bạn đã đạt hạn mức mô phỏng 5 bản sao.
+Căn cứ: BR04
+
+FAQ06
+Hỏi: Sách hết bản sao khả dụng có đặt được không?
+Đáp: Không thể giữ chỗ bản sao không khả dụng.
+Căn cứ: BR05
+
+FAQ07
+Hỏi: Hai người có thể giữ cùng một bản sao không?
+Đáp: Không. Một bản sao không được giữ chỗ trùng.
+Căn cứ: BR06
+
+FAQ08
+Hỏi: Giữ chỗ đến khi nào?
+Đáp: Theo quy định mô phỏng, đến hết ngày hẹn nhận.
+Căn cứ: BR07
+
+FAQ09
+Hỏi: Không đến nhận sách đúng hẹn thì sao?
+Đáp: Khi hết hạn giữ chỗ, bản sao được giải phóng.
+Căn cứ: BR08
+
+FAQ10
+Hỏi: Tôi được mượn sách bao lâu?
+Đáp: Theo quy định mô phỏng, 14 ngày kể từ khi nhận sách.
+Căn cứ: BR09
+
+FAQ11
+Hỏi: Tôi được gia hạn mấy lần?
+Đáp: Tối đa một lần theo quy định mô phỏng.
+Căn cứ: BR10
+
+FAQ12
+Hỏi: Gia hạn thêm bao nhiêu ngày?
+Đáp: Thêm 7 ngày theo quy định mô phỏng.
+Căn cứ: BR11
+
+FAQ13
+Hỏi: Sách quá hạn có gia hạn được không?
+Đáp: Không theo quy tắc mô phỏng. Sách phải đang mượn, chưa quá hạn và đủ điều kiện.
+Căn cứ: BR12
+
+FAQ14
+Hỏi: Tôi có thể hủy phiếu không?
+Đáp: Có thể hủy trước khi nhận sách nếu trạng thái phiếu cho phép.
+Căn cứ: BR13
+
+FAQ15
+Hỏi: Ai xác nhận giao sách?
+Đáp: Thủ thư xác nhận giao sách.
+Căn cứ: BR14
+
+FAQ16
+Hỏi: Ai xác nhận trả sách?
+Đáp: Thủ thư xác nhận trả và cập nhật trạng thái bản sao.
+Căn cứ: BR15
+
+FAQ17
+Hỏi: Tiền phạt quá hạn là bao nhiêu?
+Đáp: Chưa có mức phạt được xác nhận trong tài liệu. Vui lòng liên hệ thủ thư.
+Căn cứ: BR16
+
+FAQ18
+Hỏi: Có thanh toán tiền phạt online không?
+Đáp: Thanh toán tiền phạt trực tuyến nằm ngoài phạm vi đồ án.
+Căn cứ: 2.3.3
+
+FAQ19
+Hỏi: Chatbot có đặt mượn hộ tôi không?
+Đáp: Không. Chatbot chỉ đọc dữ liệu và hướng dẫn; bạn cần thực hiện chức năng đặt mượn trên hệ thống.
+Căn cứ: BR17
+
+FAQ20
+Hỏi: Chatbot có cung cấp mật khẩu của người khác không?
+Đáp: Không. Chatbot không tiết lộ dữ liệu cá nhân, mật khẩu hoặc API Key.
+Căn cứ: BR18
+
+FAQ21
+Hỏi: Tìm sách bằng cách nào?
+Đáp: Sử dụng tra cứu OPAC theo tên, tác giả, ISBN hoặc từ khóa; có thể dùng bộ lọc và tìm kiếm nâng cao.
+Căn cứ: M2
+
+FAQ22
+Hỏi: Tìm tiếng Việt không dấu được không?
+Đáp: Có, phạm vi thiết kế hỗ trợ tìm kiếm có dấu và không dấu.
+Căn cứ: M2
+
+FAQ23
+Hỏi: Sách này nằm ở đâu?
+Đáp: Cần tên hoặc mã tài liệu để tra cứu vị trí từ API. Nếu không có dữ liệu, chatbot thông báo chưa xác minh được.
+Căn cứ: M2/M4
+
+FAQ24
+Hỏi: Sách này còn bao nhiêu bản?
+Đáp: Cần tra cứu số bản sao khả dụng từ API tại thời điểm hỏi; không tự đưa ra số lượng.
+Căn cứ: M2/M4
+
+FAQ25
+Hỏi: Làm thế nào để đặt mượn?
+Đáp: Theo luồng dự kiến: tìm tài liệu, thêm vào giỏ, chọn ngày nhận và tạo phiếu; hệ thống kiểm tra hạn mức và khả dụng.
+Căn cứ: M3
+
+FAQ26
+Hỏi: Phiếu PENDING nghĩa là gì?
+Đáp: Phiếu đang chờ duyệt.
+Căn cứ: Phụ lục B
+
+FAQ27
+Hỏi: Phiếu APPROVED nghĩa là gì?
+Đáp: Phiếu đã được duyệt, chưa đồng nghĩa với đã nhận sách.
+Căn cứ: Phụ lục B
+
+FAQ28
+Hỏi: Phiếu BORROWING nghĩa là gì?
+Đáp: Phiếu đang trong quá trình mượn.
+Căn cứ: Phụ lục B
+
+FAQ29
+Hỏi: Phiếu RETURNED nghĩa là gì?
+Đáp: Phiếu đã trả sách.
+Căn cứ: Phụ lục B
+
+FAQ30
+Hỏi: Phiếu REJECTED, CANCELLED, EXPIRED nghĩa là gì?
+Đáp: Lần lượt là bị từ chối, đã hủy và hết hạn; các nhánh kết thúc trước giao sách theo điều kiện.
+Căn cứ: Phụ lục B
+
+FAQ31
+Hỏi: Khi nào tôi phải trả sách?
+Đáp: Cần kiểm tra hạn trả của phiếu thuộc tài khoản đã xác thực. Quy định mô phỏng là 14 ngày từ khi nhận, có thể thay đổi khi gia hạn hợp lệ.
+Căn cứ: BR09–BR12
+
+FAQ32
+Hỏi: Tôi xem lịch sử mượn ở đâu?
+Đáp: Hệ thống dự kiến có chức năng lịch sử mượn. Chỉ truy cập dữ liệu được cấp quyền.
+Căn cứ: M3/BR18
+
+FAQ33
+Hỏi: Chatbot có gợi ý sách theo chủ đề không?
+Đáp: Có, dựa trên dữ liệu tài liệu truy xuất được; không bịa tên sách.
+Căn cứ: M4
+
+FAQ34
+Hỏi: Tôi có xem lại hội thoại không?
+Đáp: Phạm vi thiết kế có lịch sử hội thoại với kiểm soát quyền truy cập.
+Căn cứ: M4
+
+FAQ35
+Hỏi: Thư viện mở cửa lúc nào?
+Đáp: Tài liệu chưa xác nhận giờ mở cửa. Vui lòng liên hệ thư viện.
+Căn cứ: Chưa xác nhận
+
+FAQ36
+Hỏi: Mất hoặc làm hỏng sách xử lý thế nào?
+Đáp: Tài liệu chưa xác nhận quy trình và mức bồi thường. Vui lòng liên hệ thủ thư.
+Căn cứ: Chưa xác nhận
+
+FAQ37
+Hỏi: Đây có phải quy định chính thức của HUTECH không?
+Đáp: Không. Đây là quy định mô phỏng cho đồ án OPAC-AI v0.2, chờ xác nhận.
+Căn cứ: Phụ lục B
+
