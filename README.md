@@ -33,14 +33,6 @@ npm run dev
 - Mở `http://localhost:5173`.
 - Backend ở địa chỉ khác thì đặt biến `VITE_API_URL` (mặc định `http://localhost:5000/api`).
 
-## Không có Laragon/MySQL
-Chạy Backend bằng SQLite:
-```powershell
-cd server
-$env:DB_CLIENT='sqlite'
-npm start
-```
-
 ## Quy tắc nhánh Git của nhóm
 - `main`: Nhánh gốc ổn định
 - `production`: Nhánh triển khai bản Demo
