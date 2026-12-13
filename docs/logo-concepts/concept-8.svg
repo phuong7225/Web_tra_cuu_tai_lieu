@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 64">
+  <!-- OPAC wordmark; the O is an eye glancing at the other letters. For light backgrounds. -->
+  <g fill="none" stroke="#14213d" stroke-width="9" stroke-linejoin="round">
+    <circle cx="22" cy="32" r="16"/>
+    <path d="M52 50V18.5H62A9 9 0 0 1 62 36.5H52"/>
+    <path d="M82 50L96 18L110 50M88 40H104"/>
+    <path d="M145 21A16 16 0 1 0 145 43"/>
+  </g>
+  <circle cx="26" cy="30" r="7.5" fill="#ffb000"/>
+</svg>

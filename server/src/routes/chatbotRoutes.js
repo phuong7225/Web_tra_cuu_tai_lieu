@@ -38,8 +38,9 @@ router.get(
 
     const db = req.app.locals.db;
     const rows = await db.queryAll(
-      'SELECT id, session_id, sender, message, suggested_book_ids, created_at FROM chat_logs WHERE session_id = ? ORDER BY id ASC',
-      [sessionId]
+      // BR18: hội thoại của tài khoản nào thì chỉ tài khoản đó xem được
+      'SELECT id, session_id, sender, message, suggested_book_ids, created_at FROM chat_logs WHERE session_id = ? AND (user_id IS NULL OR user_id = ?) ORDER BY id ASC',
+      [sessionId, req.user?.id || null]
     );
 
     return res.json({ data: rows });

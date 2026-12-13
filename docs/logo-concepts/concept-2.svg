@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1d4ed8"/>
+  <!-- chat bubble -->
+  <path d="M14 12H50Q56 12 56 18V42Q56 48 50 48H26L12 58V46Q8 44 8 40V18Q8 12 14 12Z" fill="#fff"/>
+  <!-- bookmark hanging into it -->
+  <path d="M32 6H46V40L39 33L32 40Z" fill="#ffb000"/>
+</svg>

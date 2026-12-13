@@ -1,13 +1,14 @@
+const fs = require('fs');
+const path = require('path');
 const env = require('../config/env');
 
-const LIBRARY_RULES = `
-QUY ĐỊNH THƯ VIỆN TRƯỜNG:
-- Giờ mở cửa: Thứ 2 - Thứ 6 (07:30 - 20:00), Thứ 7 (08:00 - 17:00), Chủ nhật nghỉ.
-- Hạn mức mượn: Tối đa ${env.maxBorrowBooks} cuốn cùng lúc (bao gồm cả sách đang chờ duyệt và đang mượn).
-- Thời hạn mượn: ${env.borrowDays} ngày kể từ ngày nhận sách tại quầy.
-- Gia hạn: Được gia hạn online 01 lần (thêm 7 ngày) trước khi quá hạn.
-- Quy trình đặt mượn: Tra cứu sách trên OPAC -> Thêm vào giỏ đặt mượn -> Chọn ngày hẹn lấy -> Chờ thủ thư duyệt -> Mang thẻ sinh viên đến quầy nhận sách theo mã vị trí kệ.
-`.trim();
+// Nguồn duy nhất cho quy định và FAQ: hai file tài liệu ở thư mục gốc
+const readDoc = (name) => fs.readFileSync(path.join(__dirname, '../../..', name), 'utf8').replace(/\r\n/g, '\n');
+const LIBRARY_RULES = readDoc('01_Library_Policy_OPAC_AI.md');
+const FAQS = [...readDoc('02_Library_FAQ_OPAC_AI.txt').matchAll(/^(FAQ\d+)\nHỏi: (.+)\nĐáp: (.+)$/gm)]
+  // FAQ23, 24, 31 cần dữ liệu thật nên để phần tra cứu database trả lời
+  .filter(([, id]) => !['FAQ23', 'FAQ24', 'FAQ31'].includes(id))
+  .map(([, , question, answer]) => ({ question, answer }));
 
 function normalizeText(value) {
   return String(value || '')
@@ -17,6 +18,21 @@ function normalizeText(value) {
     .replace(/Đ/g, 'D')
     .toLowerCase()
     .trim();
+}
+
+const words = (text) => new Set(normalizeText(text).split(/[^a-z0-9]+/).filter(Boolean));
+
+// shortcut: so khớp theo tỉ lệ từ trùng, câu hỏi diễn đạt khác hẳn sẽ trượt; có GEMINI_API_KEY thì model đọc cả FAQ
+function findFaqAnswer(message) {
+  const asked = words(message);
+  let best = { score: 0 };
+  for (const faq of FAQS) {
+    const known = words(faq.question);
+    const same = [...asked].filter((w) => known.has(w)).length;
+    const score = (2 * same) / (asked.size + known.size);
+    if (score > best.score) best = { score, answer: faq.answer };
+  }
+  return best.score >= 0.65 ? best.answer : null;
 }
 
 async function searchBooksInDb(db, keyword) {
@@ -59,6 +75,8 @@ async function searchBooksInDb(db, keyword) {
   return scored.slice(0, 5).map((entry) => entry.row);
 }
 
+const STATUS_LABEL = { pending: 'chờ duyệt', approved: 'đã duyệt', borrowed: 'đang mượn' };
+
 async function getUserBorrowsInDb(db, userId) {
   if (!userId) return [];
   return db.queryAll(
@@ -83,7 +101,10 @@ async function callGeminiWithTools({ db, userId, message }) {
         text: `Bạn là Trợ lý AI Thư viện trường. Hãy trả lời ngắn gọn, lịch sự bằng tiếng Việt.
 Chỉ sử dụng thông tin sách từ kết quả công cụ search_library_books (TUYỆT ĐỐI KHÔNG tự bịa tên sách, mã kệ hay số lượng).
 Nếu không tìm thấy sách phù hợp trong thư viện, hãy nói rõ là hiện chưa có trong danh mục OPAC.
-${LIBRARY_RULES}`,
+Không tự đặt mượn, hủy, gia hạn hay sửa dữ liệu. Thiếu dữ liệu thì nói chưa xác minh được.
+${LIBRARY_RULES}
+CÂU HỎI THƯỜNG GẶP:
+${FAQS.map((f) => `- ${f.question} ${f.answer}`).join('\n')}`,
       },
     ],
   };
@@ -173,21 +194,25 @@ ${LIBRARY_RULES}`,
 async function buildLocalReply(db, userId, message) {
   const norm = normalizeText(message);
 
-  if (norm.includes('gio') && (norm.includes('mo cua') || norm.includes('lam viec'))) {
-    return {
-      reply:
-        'Thư viện mở cửa Thứ 2 - Thứ 6 từ 07:30 đến 20:00, Thứ 7 từ 08:00 đến 17:00 (Chủ nhật nghỉ).',
-      suggestedBooks: [],
-      mode: 'local-rules',
-    };
+  const answer = (reply) => ({ reply, suggestedBooks: [], mode: 'local-rules' });
+
+  if (norm.includes('mo cua') || norm.includes('gio lam viec')) {
+    return answer('Tài liệu chưa xác nhận giờ mở cửa. Vui lòng liên hệ thư viện.');
+  }
+  if (/(lam mat|mat sach|lam hong|hong sach|boi thuong)/.test(norm)) {
+    return answer('Tài liệu chưa xác nhận quy trình và mức bồi thường. Vui lòng liên hệ thủ thư.');
+  }
+  if (/\b(tien phat|muc phat|phi phat|bi phat)\b/.test(norm)) {
+    return answer('Chưa có mức phạt được xác nhận, và thanh toán phạt trực tuyến nằm ngoài phạm vi. Vui lòng liên hệ thủ thư.');
   }
 
+  const faq = findFaqAnswer(message);
+  if (faq) return answer(faq);
+
   if (norm.includes('quy dinh') || norm.includes('han muc') || norm.includes('gia han') || norm.includes('bao nhieu cuon')) {
-    return {
-      reply: `Quy định mượn sách hiện hành:\n- Mượn tối đa ${env.maxBorrowBooks} cuốn cùng lúc trong ${env.borrowDays} ngày.\n- Được gia hạn online 01 lần (thêm 7 ngày) trước ngày hết hạn.\n- Bạn có thể đặt giữ chỗ trên OPAC rồi mang thẻ sinh viên đến quầy nhận sách.`,
-      suggestedBooks: [],
-      mode: 'local-rules',
-    };
+    return answer(
+      `Quy định mượn sách (mô phỏng cho đồ án):\n- Tối đa ${env.maxBorrowBooks} bản tính cả đang mượn và giữ chỗ.\n- Thời hạn ${env.borrowDays} ngày kể từ khi nhận sách.\n- Gia hạn tối đa 1 lần, thêm 7 ngày, khi chưa quá hạn.\n- Giữ chỗ đến hết ngày hẹn nhận.`
+    );
   }
 
   if ((norm.includes('dang muon') || norm.includes('phieu muon') || norm.includes('cua toi')) && !norm.includes('tim')) {
@@ -207,7 +232,7 @@ async function buildLocalReply(db, userId, message) {
       };
     }
     const lines = borrows.map(
-      (b) => `- ${b.title} (Trạng thái: ${b.status}${b.due_date ? `, hạn trả: ${b.due_date}` : ''})`
+      (b) => `- ${b.title} (Trạng thái: ${STATUS_LABEL[b.status] || b.status}${b.due_date ? `, hạn trả: ${b.due_date}` : ''})`
     );
     return {
       reply: `Danh sách tài liệu của bạn hiện tại:\n${lines.join('\n')}`,

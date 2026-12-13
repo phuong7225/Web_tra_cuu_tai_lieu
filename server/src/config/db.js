@@ -52,7 +52,7 @@ const MYSQL_TABLES = [
     pickup_date DATE NOT NULL,
     due_date DATE NULL,
     return_date DATE NULL,
-    status ENUM('pending', 'approved', 'borrowed', 'returned', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
+    status ENUM('pending', 'approved', 'borrowed', 'returned', 'rejected', 'cancelled', 'expired') NOT NULL DEFAULT 'pending',
     renew_count INT NOT NULL DEFAULT 0,
     note VARCHAR(255) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -128,7 +128,7 @@ const SQLITE_SCHEMA = `
     pickup_date TEXT NOT NULL,
     due_date TEXT,
     return_date TEXT,
-    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'borrowed', 'returned', 'rejected', 'cancelled')),
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'borrowed', 'returned', 'rejected', 'cancelled', 'expired')),
     renew_count INTEGER NOT NULL DEFAULT 0,
     note TEXT,
     created_at TEXT DEFAULT (datetime('now')),
@@ -188,6 +188,19 @@ function createSqliteAdapter(dbPath) {
   }
   const rawDb = new DatabaseSync(dbPath);
   rawDb.exec(SQLITE_SCHEMA);
+
+  // file SQLite cũ chưa cho phép 'expired': CHECK không ALTER được nên tạo lại bảng
+  const { sql } = rawDb.prepare("SELECT sql FROM sqlite_master WHERE name = 'borrow_requests'").get();
+  if (!sql.includes("'expired'")) {
+    rawDb.exec(`PRAGMA foreign_keys = OFF;
+      BEGIN;
+      ${sql.replace('borrow_requests', 'borrow_requests_new').replace("'cancelled'", "'cancelled', 'expired'")};
+      INSERT INTO borrow_requests_new SELECT * FROM borrow_requests;
+      DROP TABLE borrow_requests;
+      ALTER TABLE borrow_requests_new RENAME TO borrow_requests;
+      COMMIT;
+      PRAGMA foreign_keys = ON;`);
+  }
 
   const makeRunner = () => ({
     async queryOne(sql, params = []) {
@@ -252,6 +265,10 @@ async function createMysqlAdapter(mysqlConfig) {
   for (const ddl of MYSQL_TABLES) {
     await pool.query(ddl);
   }
+  // database tạo trước khi có trạng thái EXPIRED
+  await pool.query(
+    "ALTER TABLE borrow_requests MODIFY status ENUM('pending', 'approved', 'borrowed', 'returned', 'rejected', 'cancelled', 'expired') NOT NULL DEFAULT 'pending'"
+  );
 
   const wrapConn = (conn) => ({
     async queryOne(sql, params = []) {
